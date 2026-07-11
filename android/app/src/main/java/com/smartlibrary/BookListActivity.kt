@@ -14,7 +14,6 @@ import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.ChipGroup
-import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.smartlibrary.adapter.BookAdapter
 import com.smartlibrary.data.LibraryDatabase
 import com.smartlibrary.data.entity.Book
@@ -67,12 +66,6 @@ class BookListActivity : AppCompatActivity() {
         }
         rvBooks.adapter = adapter
 
-        val fabAdd = findViewById<FloatingActionButton>(R.id.fab_add)
-        fabAdd.setOnClickListener {
-            startActivity(Intent(this, ManageBookActivity::class.java))
-        }
-        fabAdd.visibility = if (userRole == "admin") View.VISIBLE else View.GONE
-
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottom_navigation)
         if (userRole == "admin") {
             bottomNav.visibility = View.VISIBLE
@@ -103,7 +96,13 @@ class BookListActivity : AppCompatActivity() {
                         true
                     }
                     R.id.nav_activity -> {
-                        android.widget.Toast.makeText(this, "Activity feature coming soon", android.widget.Toast.LENGTH_SHORT).show()
+                        startActivity(
+                            Intent(this, ActivityActivity::class.java).apply {
+                                putExtra("USER_ROLE", userRole)
+                                putExtra("USER_NAME", userName)
+                            }
+                        )
+                        finish()
                         true
                     }
                     R.id.nav_profile -> {

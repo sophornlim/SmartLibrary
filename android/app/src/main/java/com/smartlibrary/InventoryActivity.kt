@@ -2,6 +2,7 @@ package com.smartlibrary
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -56,6 +57,10 @@ class InventoryActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
+        findViewById<com.google.android.material.button.MaterialButton>(R.id.btnAddCategory).setOnClickListener {
+            showAddCategoryDialog()
+        }
+
         findViewById<BottomNavigationView>(R.id.bottom_navigation).apply {
             selectedItemId = R.id.nav_inventory
             setOnItemSelectedListener { item ->
@@ -84,7 +89,13 @@ class InventoryActivity : AppCompatActivity() {
                     }
                     R.id.nav_inventory -> true
                     R.id.nav_activity -> {
-                        android.widget.Toast.makeText(this@InventoryActivity, "Activity feature coming soon", android.widget.Toast.LENGTH_SHORT).show()
+                        startActivity(
+                            Intent(this@InventoryActivity, ActivityActivity::class.java).apply {
+                                putExtra("USER_NAME", userName)
+                                putExtra("USER_ROLE", userRole)
+                            }
+                        )
+                        finish()
                         true
                     }
                     R.id.nav_profile -> {
@@ -107,5 +118,31 @@ class InventoryActivity : AppCompatActivity() {
                 adapter.updateBooks(books)
             }
         }
+    }
+
+    private fun showAddCategoryDialog() {
+        val input = android.widget.EditText(this)
+        input.hint = "Category Name"
+        val lp = android.widget.LinearLayout.LayoutParams(
+            android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+            android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        lp.setMargins(48, 24, 48, 24)
+        input.layoutParams = lp
+        
+        val container = android.widget.FrameLayout(this)
+        container.addView(input)
+        
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle("Add New Category")
+            .setView(container)
+            .setPositiveButton("Add") { _, _ ->
+                val categoryName = input.text.toString()
+                if (categoryName.isNotBlank()) {
+                    Toast.makeText(this, "Category '$categoryName' added successfully!", Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
 }

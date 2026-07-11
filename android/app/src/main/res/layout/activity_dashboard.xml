@@ -213,45 +213,6 @@
                 </com.google.android.material.card.MaterialCardView>
             </GridLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnAddBook"
-                style="@style/Widget.Material3.Button.TonalButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/add_new_book"
-                app:icon="@drawable/ic_add"
-                app:cornerRadius="12dp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnAddUser"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="6dp"
-                    android:text="Add User"
-                    app:icon="@drawable/ic_person"
-                    app:cornerRadius="12dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnAddCategory"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="6dp"
-                    android:text="Add Category"
-                    app:icon="@drawable/ic_dashboard"
-                    app:cornerRadius="12dp" />
-            </LinearLayout>
-
             <!-- Usage Chart Placeholder -->
             <TextView
                 android:layout_width="wrap_content"
@@ -382,17 +343,5 @@
         android:background="@color/white"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/bottom_nav_menu" />
-
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fab_add"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="80dp"
-        android:src="@drawable/ic_add"
-        app:tint="@color/white"
-        app:backgroundTint="@color/accent_blue"
-        android:contentDescription="@string/add_new_book" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

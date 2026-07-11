@@ -6,8 +6,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.appbar.MaterialToolbar
-import com.google.android.material.button.MaterialButton
-import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class DashboardActivity : AppCompatActivity() {
@@ -48,22 +46,6 @@ class DashboardActivity : AppCompatActivity() {
         
         findViewById<TextView>(R.id.tvGreeting).text = getString(R.string.welcome_back, userName)
 
-        findViewById<MaterialButton>(R.id.btnAddBook).setOnClickListener {
-            startActivity(Intent(this, ManageBookActivity::class.java))
-        }
-
-        findViewById<MaterialButton>(R.id.btnAddUser).setOnClickListener {
-            startActivity(
-                Intent(this, RegisterActivity::class.java).apply {
-                    putExtra("IS_ADMIN_ADDING", true)
-                }
-            )
-        }
-
-        findViewById<MaterialButton>(R.id.btnAddCategory).setOnClickListener {
-            showAddCategoryDialog()
-        }
-
         findViewById<BottomNavigationView>(R.id.bottom_navigation).apply {
             selectedItemId = R.id.nav_dashboard
             setOnItemSelectedListener { item ->
@@ -88,7 +70,13 @@ class DashboardActivity : AppCompatActivity() {
                         true
                     }
                     R.id.nav_activity -> {
-                        Toast.makeText(this@DashboardActivity, "Activity feature coming soon", Toast.LENGTH_SHORT).show()
+                        startActivity(
+                            Intent(this@DashboardActivity, ActivityActivity::class.java).apply {
+                                putExtra("USER_NAME", userName)
+                                putExtra("USER_ROLE", userRole)
+                            }
+                        )
+                        finish()
                         true
                     }
                     R.id.nav_profile -> {
@@ -102,35 +90,5 @@ class DashboardActivity : AppCompatActivity() {
                 }
             }
         }
-
-        findViewById<FloatingActionButton>(R.id.fab_add).setOnClickListener {
-            startActivity(Intent(this, ManageBookActivity::class.java))
-        }
-    }
-
-    private fun showAddCategoryDialog() {
-        val input = android.widget.EditText(this)
-        input.hint = "Category Name"
-        val lp = android.widget.LinearLayout.LayoutParams(
-            android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
-            android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
-        )
-        lp.setMargins(48, 24, 48, 24)
-        input.layoutParams = lp
-        
-        val container = android.widget.FrameLayout(this)
-        container.addView(input)
-        
-        androidx.appcompat.app.AlertDialog.Builder(this)
-            .setTitle("Add New Category")
-            .setView(container)
-            .setPositiveButton("Add") { _, _ ->
-                val categoryName = input.text.toString()
-                if (categoryName.isNotBlank()) {
-                    Toast.makeText(this, "Category '$categoryName' added successfully!", Toast.LENGTH_SHORT).show()
-                }
-            }
-            .setNegativeButton("Cancel", null)
-            .show()
     }
 }

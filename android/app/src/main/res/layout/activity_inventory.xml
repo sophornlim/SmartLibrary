@@ -51,6 +51,16 @@
                 android:paddingBottom="100dp"
                 tools:listitem="@layout/item_inventory" />
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddCategory"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/add_category"
+                app:icon="@drawable/ic_dashboard"
+                app:cornerRadius="12dp" />
+
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 

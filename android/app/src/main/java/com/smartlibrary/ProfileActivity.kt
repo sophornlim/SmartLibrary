@@ -2,12 +2,12 @@ package com.smartlibrary
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.textfield.TextInputEditText
 
 class ProfileActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,8 +20,23 @@ class ProfileActivity : AppCompatActivity() {
         val userName = intent.getStringExtra("USER_NAME") ?: "User"
         val userRole = intent.getStringExtra("USER_ROLE") ?: "user"
 
-        findViewById<TextView>(R.id.tvProfileName).text = userName
-        findViewById<TextView>(R.id.tvProfileRole).text = userRole.uppercase()
+        val etUsername = findViewById<TextInputEditText>(R.id.etUsername)
+        val etPassword = findViewById<TextInputEditText>(R.id.etPassword)
+        val btnUpdate = findViewById<MaterialButton>(R.id.btnUpdateProfile)
+
+        etUsername.setText(userName)
+        etPassword.setText(R.string.placeholder_password)
+
+        btnUpdate.setOnClickListener {
+            Toast.makeText(this, "Profile updated", Toast.LENGTH_SHORT).show()
+            finish()
+        }
+
+        findViewById<MaterialButton>(R.id.btnAddUser).setOnClickListener {
+            startActivity(Intent(this, RegisterActivity::class.java).apply {
+                putExtra("IS_ADMIN_ADDING", true)
+            })
+        }
 
         findViewById<MaterialButton>(R.id.btnLogout).setOnClickListener {
             val intent = Intent(this, LoginActivity::class.java)
@@ -60,7 +75,13 @@ class ProfileActivity : AppCompatActivity() {
                         true
                     }
                     R.id.nav_activity -> {
-                        Toast.makeText(this@ProfileActivity, "Activity feature coming soon", Toast.LENGTH_SHORT).show()
+                        startActivity(
+                            Intent(this@ProfileActivity, ActivityActivity::class.java).apply {
+                                putExtra("USER_NAME", userName)
+                                putExtra("USER_ROLE", userRole)
+                            }
+                        )
+                        finish()
                         true
                     }
                     R.id.nav_profile -> true
