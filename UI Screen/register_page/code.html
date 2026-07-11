@@ -1,0 +1,285 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Lumina Library - New User Registration</title>
+<!-- Google Fonts: Inter for the defined typography -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#aac8fc",
+                    "on-surface": "#1b1b1e",
+                    "primary-fixed": "#d8e2ff",
+                    "on-tertiary-container": "#789c78",
+                    "on-primary-container": "#8293b8",
+                    "inverse-primary": "#b6c6ef",
+                    "tertiary-fixed": "#c6edc4",
+                    "surface": "#fbf8fc",
+                    "surface-tint": "#4e5e81",
+                    "error": "#ba1a1a",
+                    "primary-container": "#1a2b4b",
+                    "on-error-container": "#93000a",
+                    "outline": "#75777f",
+                    "on-tertiary-fixed-variant": "#2e4e30",
+                    "on-surface-variant": "#44474e",
+                    "inverse-on-surface": "#f2f0f3",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f5f3f6",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#b6c6ef",
+                    "on-secondary-fixed-variant": "#284774",
+                    "on-secondary-fixed": "#001b3c",
+                    "surface-dim": "#dbd9dc",
+                    "surface-bright": "#fbf8fc",
+                    "surface-variant": "#e4e2e5",
+                    "surface-container-high": "#e9e7eb",
+                    "primary": "#031635",
+                    "on-background": "#1b1b1e",
+                    "inverse-surface": "#303033",
+                    "tertiary-container": "#123217",
+                    "surface-container-highest": "#e4e2e5",
+                    "tertiary-fixed-dim": "#abd0a9",
+                    "outline-variant": "#c5c6cf",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#d5e3ff",
+                    "secondary": "#415f8d",
+                    "on-tertiary-fixed": "#012108",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "tertiary": "#001c06",
+                    "on-primary-fixed-variant": "#364768",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#efedf0",
+                    "background": "#fbf8fc",
+                    "secondary-container": "#accaff",
+                    "on-secondary-container": "#375582",
+                    "on-primary-fixed": "#081b3a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding": "24px",
+                    "gutter": "16px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "unit": "4px",
+                    "stack-lg": "32px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "display": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fbf8fc; /* background from theme */
+        }
+        /* Custom subtle grain for scholarly feel */
+        .grain-bg::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.03;
+            pointer-events: none;
+            background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+        }
+        .form-input-focus:focus {
+            outline: none;
+            border-color: #031635; /* Primary */
+            border-width: 2px;
+            ring: 0;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface antialiased grain-bg overflow-x-hidden">
+<!-- TopAppBar suppressed for Transactional/Focused Journey -->
+<main class="min-h-screen flex flex-col md:flex-row">
+<!-- Visual/Brand Side - Hidden on small mobile to focus on the form -->
+<div class="hidden md:flex md:w-1/2 lg:w-3/5 bg-primary relative overflow-hidden items-center justify-center p-12">
+<!-- Background Image with data-alt -->
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center opacity-40 mix-blend-overlay" data-alt="A serene and expansive modern university library with towering bookshelves stretching toward a high glass ceiling. Sunlight filters through the glass, casting long, soft shadows over white marble floors and minimalist wooden study tables. The atmosphere is quiet, intellectual, and authoritative, featuring a palette of deep navy blues and crisp whites. The image captures the essence of a sanctuary for knowledge, with sharp architectural lines and a clean, high-end corporate aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDx_BUfKa-JeiI90J4NiD899q28g_uUwzmTJvs8EhnCOrUPj870LGlae2HwZi3vhR_UwA1vNeLGGzLJa6ZBX0I8o5s_ZsYjjUu2qofnTqChTuT4LC8PbTOKMS50u8b8D3zCdhBdMbryYarRfc1Q9EFyFFNgPvEYCjnid6mECpgl-gqkzzU-ehrEWPSBXCNDTHHNRdF8dHjYdNOe6OgWTy76R5UBwxQXKzEqrKU7F5rwEEIMfjnZC--FN_48bImMbFE1T-Lp-ATpc_0')"></div>
+</div>
+<div class="relative z-10 text-on-primary max-w-xl">
+<div class="mb-stack-lg flex items-center space-x-4">
+<span class="material-symbols-outlined text-display text-primary-fixed">menu_book</span>
+<h1 class="text-display font-display tracking-tight text-white">Lumina Library</h1>
+</div>
+<h2 class="text-headline-lg font-headline-lg text-primary-fixed mb-stack-md">Your Gateway to Global Knowledge.</h2>
+<p class="text-body-lg font-body-lg text-primary-fixed opacity-80 leading-relaxed">
+                    Join an elite community of scholars. Lumina Library provides curated access to over five million physical and digital resources, research support, and advanced archive tools tailored for the modern intellectual pursuit.
+                </p>
+<!-- Bento-style feature hints -->
+<div class="grid grid-cols-2 gap-4 mt-stack-lg">
+<div class="p-6 bg-white/5 backdrop-blur-md rounded-xl border border-white/10">
+<span class="material-symbols-outlined text-primary-fixed mb-2">auto_stories</span>
+<p class="text-label-bold font-label-bold text-white uppercase tracking-wider">Catalog Access</p>
+<p class="text-body-md font-body-md text-primary-fixed/70">Real-time inventory and smart reservations.</p>
+</div>
+<div class="p-6 bg-white/5 backdrop-blur-md rounded-xl border border-white/10">
+<span class="material-symbols-outlined text-primary-fixed mb-2">science</span>
+<p class="text-label-bold font-label-bold text-white uppercase tracking-wider">Research Hub</p>
+<p class="text-body-md font-body-md text-primary-fixed/70">Access academic journals and datasets.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Registration Form Side -->
+<div class="w-full md:w-1/2 lg:w-2/5 min-h-screen bg-surface flex items-center justify-center p-6 md:p-12">
+<div class="w-full max-w-md">
+<!-- Mobile Branding -->
+<div class="md:hidden flex items-center justify-center space-x-2 mb-stack-lg">
+<span class="material-symbols-outlined text-primary text-[32px]">menu_book</span>
+<span class="text-headline-md font-headline-md font-bold text-primary">Lumina Library</span>
+</div>
+<div class="mb-stack-lg">
+<h2 class="text-headline-lg font-headline-lg text-primary">Create Account</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Join the library ecosystem to start borrowing resources.</p>
+</div>
+<form class="space-y-stack-md" id="registrationForm" onsubmit="event.preventDefault(); window.location.href='{{DATA:SCREEN:SCREEN_42}}';">
+<!-- Full Name -->
+<div class="space-y-unit">
+<label class="text-label-bold font-label-bold text-on-surface-variant block" for="fullName">Full Name</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">person</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-lg font-body-md text-on-surface placeholder:text-outline-variant form-input-focus transition-all duration-200 shadow-sm" id="fullName" name="fullName" placeholder="Johnathan Doe" required="" type="text">
+</div>
+</div>
+<!-- Email -->
+<div class="space-y-unit">
+<label class="text-label-bold font-label-bold text-on-surface-variant block" for="email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">mail</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-lg font-body-md text-on-surface placeholder:text-outline-variant form-input-focus transition-all duration-200 shadow-sm" id="email" name="email" placeholder="j.doe@university.edu" required="" type="email">
+</div>
+</div>
+<!-- Student/Staff ID -->
+<div class="space-y-unit">
+<label class="text-label-bold font-label-bold text-on-surface-variant block" for="idNumber">Student / Staff ID</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">badge</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-lg font-body-md text-on-surface placeholder:text-outline-variant form-input-focus transition-all duration-200 shadow-sm" id="idNumber" name="idNumber" placeholder="LUM-2024-889" required="" type="text">
+</div>
+</div>
+<!-- Password -->
+<div class="space-y-unit">
+<label class="text-label-bold font-label-bold text-on-surface-variant block" for="password">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">lock</span>
+<input class="w-full pl-10 pr-12 py-3 bg-white border border-outline-variant rounded-lg font-body-md text-on-surface placeholder:text-outline-variant form-input-focus transition-all duration-200 shadow-sm" id="password" name="password" placeholder="••••••••" required="" type="password">
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined text-[20px]" id="passIcon">visibility</span>
+</button>
+</div>
+<p class="text-[10px] text-outline-variant mt-1">Minimum 8 characters with at least one number.</p>
+</div>
+<!-- Terms & Conditions (Implicit for registration) -->
+<div class="flex items-start space-x-3 pt-2">
+<input class="mt-1 w-4 h-4 rounded text-primary border-outline-variant focus:ring-primary-fixed" id="terms" required="" type="checkbox">
+<label class="text-label-md font-label-md text-on-surface-variant" for="terms">
+                            I agree to the Library <a class="text-secondary font-bold hover:underline" href="#">Terms of Use</a> and <a class="text-secondary font-bold hover:underline" href="#">Privacy Policy</a>.
+                        </label>
+</div>
+<!-- Submit Button -->
+<button class="w-full mt-stack-md bg-primary text-white font-headline-md py-4 rounded-lg shadow-sm hover:bg-primary-container active:scale-[0.98] transition-all duration-150 flex items-center justify-center space-x-2" type="submit">
+<span class="">Register</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</form>
+<!-- Footer Links -->
+<div class="mt-stack-lg text-center space-y-4">
+<p class="text-body-md font-body-md text-on-surface-variant">
+                        Already have an account? 
+                        <a class="text-primary font-bold hover:underline ml-1" href="{{DATA:SCREEN:SCREEN_16}}">Log in</a>
+</p>
+<div class="pt-stack-lg border-t border-surface-variant flex justify-center space-x-gutter">
+<a class="text-label-md font-label-md text-outline hover:text-on-surface transition-colors" href="#">Help Center</a>
+<a class="text-label-md font-label-md text-outline hover:text-on-surface transition-colors" href="#">Contact Registrar</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        function togglePassword() {
+            const passInput = document.getElementById('password');
+            const passIcon = document.getElementById('passIcon');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                passIcon.innerText = 'visibility_off';
+            } else {
+                passInput.type = 'password';
+                passIcon.innerText = 'visibility';
+            }
+        }
+
+        // Add some interactive movement to the background prompt elements if desired
+        document.addEventListener('mousemove', (e) => {
+            const amount = 5;
+            const x = (e.clientX / window.innerWidth - 0.5) * amount;
+            const y = (e.clientY / window.innerHeight - 0.5) * amount;
+            const container = document.querySelector('.bg-cover');
+            if (container) {
+                container.style.transform = `scale(1.05) translate(${x}px, ${y}px)`;
+            }
+        });
+
+        // Simple form validation visual feedback
+        const form = document.getElementById('registrationForm');
+        form.addEventListener('submit', (e) => {
+            const btn = form.querySelector('button[type="submit"]');
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> <span>Creating Account...</span>';
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            
+            // Artificial delay for feedback
+            setTimeout(() => {
+                alert('Registration successful! Welcome to Lumina Library.');
+                window.location.reload();
+            }, 1500);
+        });
+    </script>
+
+
+</body></html>

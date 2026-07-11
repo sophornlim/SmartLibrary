@@ -1,0 +1,368 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Add/Edit Book | Lumina Library</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#081b3a",
+                    "on-background": "#1b1b1e",
+                    "secondary-container": "#accaff",
+                    "on-secondary-container": "#375582",
+                    "tertiary-container": "#123217",
+                    "primary": "#031635",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#001c06",
+                    "surface-container-high": "#e9e7eb",
+                    "outline-variant": "#c5c6cf",
+                    "on-tertiary-fixed": "#012108",
+                    "inverse-on-surface": "#f2f0f3",
+                    "primary-container": "#1a2b4b",
+                    "on-primary-fixed-variant": "#364768",
+                    "surface-variant": "#e4e2e5",
+                    "on-surface-variant": "#44474e",
+                    "tertiary-fixed-dim": "#abd0a9",
+                    "on-tertiary-fixed-variant": "#2e4e30",
+                    "on-tertiary-container": "#789c78",
+                    "surface-bright": "#fbf8fc",
+                    "primary-fixed": "#d8e2ff",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#284774",
+                    "secondary": "#415f8d",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#b6c6ef",
+                    "background": "#fbf8fc",
+                    "surface-dim": "#dbd9dc",
+                    "secondary-fixed-dim": "#aac8fc",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#4e5e81",
+                    "on-surface": "#1b1b1e",
+                    "inverse-primary": "#b6c6ef",
+                    "tertiary-fixed": "#c6edc4",
+                    "on-secondary-fixed": "#001b3c",
+                    "surface-container-highest": "#e4e2e5",
+                    "on-primary-container": "#8293b8",
+                    "surface-container-low": "#f5f3f6",
+                    "surface-container": "#efedf0",
+                    "outline": "#75777f",
+                    "surface": "#fbf8fc",
+                    "secondary-fixed": "#d5e3ff",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#303033"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "stack-lg": "32px",
+                    "gutter": "16px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .m3-outlined-input {
+            border: 1px solid #75777f;
+            background: transparent;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .m3-outlined-input:focus {
+            outline: none;
+            border: 2px solid #031635;
+            box-shadow: none;
+        }
+        .m3-outlined-input::placeholder {
+            color: #44474e;
+            opacity: 0.7;
+        }
+        .m3-label-text {
+            background-color: #fbf8fc;
+            padding: 0 4px;
+            margin-left: 12px;
+            margin-bottom: -10px;
+            z-index: 10;
+            width: fit-content;
+        }
+        /* Toast animation */
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased pb-24 md:pb-0 min-h-screen">
+<!-- Success Toast Container -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] hidden" id="success-toast">
+<div class="bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-lg shadow-xl flex items-center gap-3 animate-slide-up">
+<span class="material-symbols-outlined text-tertiary-fixed">check_circle</span>
+<span class="text-body-md font-medium">Book record saved successfully</span>
+</div>
+</div>
+<!-- TopAppBar Navigation Shell -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding h-16 bg-surface shadow-sm"><button class="p-2 rounded-full hover:bg-surface-container transition-colors active:scale-95 duration-150" onclick="window.location.href='{{DATA:SCREEN:SCREEN_5}}'">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors active:scale-95 duration-150" onclick="window.location.href='{{DATA:SCREEN:SCREEN_5}}'">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<span class="text-headline-md font-bold text-on-surface">Lumina Library</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-10 h-10 rounded-full bg-primary-container overflow-hidden border-2 border-surface-container ml-2">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmTX-uiL296xMNWw7Q6W3p_wSQzsmsj6qVEU6xJf6LtMkrmaAT6Sj2bJY6ddXkhoWEVTwfc6rmsbwJeClidxPrmC-xRPtKwAjluSmg9Bo0mjxJ5YwZn9ajgzJdMpttxcbpFWYi-T0AivHnGc9j5y3ZIFURugLwoCn3As1soatoQf-1o-y_zLaTqwn0mIkcdYbK3QSshrULf1uubTXofA2Y_TPeXcWEe9R0XHaqVKTHJablCY2Jm-frQUtSuarYJngeUvX4orf0qrk">
+</div>
+</div>
+</header>
+<main class="mt-16 px-container-padding max-w-[1200px] mx-auto py-stack-lg">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-stack-md text-on-surface-variant">
+<span class="text-label-md">Catalog</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-label-bold text-primary">Add New Book</span>
+</nav>
+<!-- Header Section -->
+<div class="mb-stack-lg">
+<h1 class="text-display font-display text-on-surface leading-tight">Inventory Management</h1>
+<p class="text-body-lg text-on-surface-variant mt-2 max-w-2xl">Enter the book details to expand the Lumina collection. Ensure all cataloging metadata is accurate.</p>
+</div>
+<!-- Form Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Image Uploader -->
+<div class="lg:col-span-4 flex flex-col gap-stack-md">
+<div class="bg-surface-container-low rounded-xl p-stack-md border border-outline-variant">
+<h2 class="text-title-medium font-bold text-on-surface mb-stack-md">Book Cover</h2>
+<div class="relative group cursor-pointer border-2 border-dashed border-outline-variant rounded-xl aspect-[3/4] flex flex-col items-center justify-center bg-surface-container-lowest hover:bg-surface-container transition-all overflow-hidden" id="image-dropzone">
+<input accept="image/*" class="hidden" id="cover-upload" type="file">
+<div class="flex flex-col items-center gap-unit text-on-surface-variant text-center px-4">
+<span class="material-symbols-outlined text-[48px] mb-2" style="font-variation-settings: 'wght' 300;">add_photo_alternate</span>
+<p class="text-label-bold">Upload Cover Image</p>
+<p class="text-label-md opacity-70">JPG, PNG up to 5MB</p>
+</div>
+<div class="absolute inset-0 hidden" id="image-preview">
+<img alt="Cover Preview" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcePtmcrq5AbLZX9fHI4408Zy2WcjnGt4xmOMWwuYyRTcHFmPkSBKb_dElfyJnkUB2RTUhpjoNDYtb1f6_SxbFvjt30bt5x9UutwWVdIYejaPaNi_JtFeR8eGYiQ9eQKesN-ajAZDZjryFMMoLac7tXx63aewVBb7qx3LbGE5N2YkYyd_4-_lNX82BbB7k_Iowye8zfKyVNYc3i46w_PByN7I9H8fipk4TM_ScHKN1xs0-V3__0YE6qnXgLOcEMJ-9sEmd3YIVRqo">
+<button class="absolute top-4 right-4 bg-error text-on-error p-2 rounded-full shadow-lg hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+<div class="mt-stack-md p-4 bg-secondary-container/30 rounded-lg flex gap-3 items-start">
+<span class="material-symbols-outlined text-secondary">info</span>
+<p class="text-label-md text-on-secondary-container">High-resolution covers (1200x1600px) provide the best reader experience.</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Details Form -->
+<div class="lg:col-span-8 flex flex-col gap-stack-md">
+<form class="bg-surface-container-low rounded-xl p-stack-lg border border-outline-variant space-y-8" id="book-form">
+<!-- Essential Metadata Section -->
+<section>
+<h2 class="text-headline-md text-on-surface mb-stack-lg">Essential Metadata</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter gap-y-6">
+<!-- Book Title -->
+<div class="md:col-span-2 flex flex-col">
+<label class="m3-label-text text-label-bold text-on-surface-variant" for="book-title">Book Title</label>
+<input class="m3-outlined-input h-14 px-4 rounded-lg text-body-lg" id="book-title" placeholder="e.g. The Architecture of Information" type="text">
+</div>
+<!-- Author -->
+<div class="flex flex-col">
+<label class="m3-label-text text-label-bold text-on-surface-variant" for="author">Primary Author</label>
+<input class="m3-outlined-input h-14 px-4 rounded-lg text-body-lg" id="author" placeholder="Full Name" type="text">
+</div>
+<!-- ISBN -->
+<div class="flex flex-col">
+<label class="m3-label-text text-label-bold text-on-surface-variant" for="isbn">ISBN-13</label>
+<input class="m3-outlined-input h-14 px-4 rounded-lg text-body-lg" id="isbn" placeholder="978-X-XXXX-XXXX-X" type="text">
+</div>
+<!-- Category -->
+<div class="flex flex-col">
+<label class="m3-label-text text-label-bold text-on-surface-variant" for="category">Classification Category</label>
+<div class="relative">
+<select class="m3-outlined-input w-full h-14 px-4 rounded-lg text-body-lg appearance-none" id="category">
+<option disabled="" selected="" value="">Select Category</option>
+<option value="science">Science &amp; Technology</option>
+<option value="humanities">Humanities</option>
+<option value="arts">Arts &amp; Design</option>
+<option value="social">Social Sciences</option>
+<option value="fiction">Literary Fiction</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<!-- Quantity -->
+<div class="flex flex-col">
+<label class="m3-label-text text-label-bold text-on-surface-variant" for="quantity">Initial Stock Quantity</label>
+<div class="flex items-center gap-2">
+<button class="w-14 h-14 flex items-center justify-center rounded-lg bg-surface-container-high hover:bg-surface-container-highest transition-colors text-on-surface active:scale-95" onclick="this.nextElementSibling.stepDown()" type="button">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<input class="m3-outlined-input flex-1 h-14 text-center rounded-lg text-headline-md" id="quantity" min="0" type="number" value="1">
+<button class="w-14 h-14 flex items-center justify-center rounded-lg bg-surface-container-high hover:bg-surface-container-highest transition-colors text-on-surface active:scale-95" onclick="this.previousElementSibling.stepUp()" type="button">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Extended Details Section -->
+<section class="pt-4">
+<h2 class="text-headline-md text-on-surface mb-stack-lg">Extended Details</h2>
+<div class="flex flex-col">
+<label class="m3-label-text text-label-bold text-on-surface-variant" for="description">Executive Summary / Abstract</label>
+<textarea class="m3-outlined-input p-4 rounded-lg text-body-md transition-all resize-none" id="description" placeholder="Brief overview of the book's content..." rows="5"></textarea>
+</div>
+</section>
+</form>
+<!-- Desktop Action Buttons -->
+<div class="hidden md:flex justify-end gap-4 mt-stack-md">
+<button class="px-6 h-12 rounded-full border border-outline text-primary font-label-bold hover:bg-surface-container transition-all active:scale-95" onclick="window.location.href='{{DATA:SCREEN:SCREEN_5}}'">Discard Changes</button>
+<button class="px-10 h-12 rounded-full bg-primary text-on-primary font-label-bold shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center gap-2" onclick="handleSave()">
+<span class="material-symbols-outlined">save</span>
+                    Save Book Record
+                </button>
+</div>
+<!-- Mobile Action Buttons -->
+<div class="flex md:hidden flex-col gap-3 mt-stack-md">
+<button class="w-full h-14 rounded-full bg-primary text-on-primary font-label-bold shadow-lg active:scale-95 transition-all" onclick="handleSave()">Save Book Record</button>
+<button class="w-full h-14 rounded-full border border-outline text-on-surface-variant font-label-bold active:scale-95 transition-all" onclick="window.location.href='{{DATA:SCREEN:SCREEN_5}}'">Discard Changes</button>
+</div>
+</div>
+</div>
+</main>
+<!-- M3 Navigation Bar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 h-20 bg-surface-container border-t border-outline-variant flex justify-around items-center px-2">
+<button class="flex flex-col items-center gap-1 group cursor-pointer w-full" onclick="window.location.href='{{DATA:SCREEN:SCREEN_42}}'">
+<div class="px-5 py-1 rounded-full group-hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">dashboard</span>
+</div>
+<span class="text-label-md text-on-surface-variant">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 group cursor-pointer w-full" onclick="window.location.href='{{DATA:SCREEN:SCREEN_5}}'">
+<div class="px-5 py-1 rounded-full bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">book</span>
+</div>
+<span class="text-label-bold text-on-surface">Catalog</span>
+</button>
+<button class="flex flex-col items-center gap-1 group cursor-pointer w-full" onclick="window.location.href='{{DATA:SCREEN:SCREEN_18}}'">
+<div class="px-5 py-1 rounded-full group-hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">history</span>
+</div>
+<span class="text-label-md text-on-surface-variant">Activity</span>
+</button>
+<button class="flex flex-col items-center gap-1 group cursor-pointer w-full" onclick="window.location.href='{{DATA:SCREEN:SCREEN_21}}'">
+<div class="px-5 py-1 rounded-full group-hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+<span class="text-label-md text-on-surface-variant">Profile</span>
+</button>
+</nav>
+<script>
+    // Navigation logic for Save
+    function handleSave() {
+        const toast = document.getElementById('success-toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+            window.location.href = '{{DATA:SCREEN:SCREEN_18}}';
+        }, 1500);
+    }
+
+    // Simplified Image Upload Logic
+    const dropzone = document.getElementById('image-dropzone');
+    const fileInput = document.getElementById('cover-upload');
+    const preview = document.getElementById('image-preview');
+
+    dropzone.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+            preview.classList.remove('hidden');
+            dropzone.querySelector('.flex-col').classList.add('opacity-0');
+        }
+    });
+
+    preview.querySelector('button').addEventListener('click', (e) => {
+        e.stopPropagation();
+        preview.classList.add('hidden');
+        dropzone.querySelector('.flex-col').classList.remove('opacity-0');
+        fileInput.value = '';
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('bg-secondary-container/20', 'border-primary');
+    });
+
+    dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('bg-secondary-container/20', 'border-primary');
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('bg-secondary-container/20', 'border-primary');
+        if (e.dataTransfer.files.length) {
+            preview.classList.remove('hidden');
+            dropzone.querySelector('.flex-col').classList.add('opacity-0');
+        }
+    });
+</script>
+
+
+
+
+
+
+</body></html>

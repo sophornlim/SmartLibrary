@@ -1,0 +1,274 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Notifications - University Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#364768",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#d8e2ff",
+                    "surface-dim": "#dbd9dc",
+                    "tertiary-container": "#123217",
+                    "surface-container-low": "#f5f3f6",
+                    "primary-fixed-dim": "#b6c6ef",
+                    "primary": "#031635",
+                    "on-surface": "#1b1b1e",
+                    "tertiary-fixed": "#c6edc4",
+                    "surface-container": "#efedf0",
+                    "secondary-fixed": "#d5e3ff",
+                    "on-primary-fixed": "#081b3a",
+                    "on-background": "#1b1b1e",
+                    "secondary-fixed-dim": "#aac8fc",
+                    "inverse-on-surface": "#f2f0f3",
+                    "on-secondary-fixed-variant": "#284774",
+                    "surface": "#fbf8fc",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#abd0a9",
+                    "surface-variant": "#e4e2e5",
+                    "on-tertiary-fixed-variant": "#2e4e30",
+                    "primary-container": "#1a2b4b",
+                    "on-secondary-container": "#375582",
+                    "surface-container-high": "#e9e7eb",
+                    "surface-bright": "#fbf8fc",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#b6c6ef",
+                    "secondary": "#415f8d",
+                    "surface-tint": "#4e5e81",
+                    "on-primary-container": "#8293b8",
+                    "outline": "#75777f",
+                    "on-surface-variant": "#44474e",
+                    "on-tertiary-fixed": "#012108",
+                    "on-tertiary-container": "#789c78",
+                    "secondary-container": "#accaff",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#e4e2e5",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#303033",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#001c06",
+                    "error-container": "#ffdad6",
+                    "background": "#fbf8fc",
+                    "outline-variant": "#c5c6cf",
+                    "on-secondary-fixed": "#001b3c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "gutter": "16px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "stack-lg": "32px",
+                    "container-padding": "24px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .notification-card {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease;
+        }
+        .notification-card:active {
+            transform: scale(0.98);
+        }
+        /* Custom scrollbar for library feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e5e7eb;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface sticky top-0 z-50 w-full transition-colors duration-200">
+<div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-16">
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-variant/10 p-2 rounded-full transition-colors" onclick="window.location.href='{{DATA:SCREEN:SCREEN_42}}'">
+<span class="material-symbols-outlined text-primary">arrow_back_ios_new</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface">Notifications</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">auto_stories</span>
+<span class="hidden md:block font-display text-primary text-xl tracking-tight">ULIBRARY</span>
+</div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop mt-stack-lg">
+<!-- New Notifications Section -->
+<section>
+<div class="flex items-center justify-between mb-stack-md">
+<h2 class="font-headline-md text-headline-md">Recent</h2>
+<button class="text-secondary font-label-bold hover:underline">Mark all as read</button>
+</div>
+<div class="space-y-stack-md">
+<!-- Overdue/Due Warning Card -->
+<div class="notification-card bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-container-padding flex gap-gutter shadow-sm">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">event_busy</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-body-lg text-primary">Due Soon</h3>
+<span class="font-label-md text-on-surface-variant">2h ago</span>
+</div>
+<p class="font-body-md text-on-surface-variant mt-1">Your loan for <span class="font-semibold text-on-surface">"Quantum Frontier"</span> is due in 2 days. Renew now to avoid late fees.</p>
+<div class="mt-stack-md flex gap-stack-sm">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-bold text-label-md hover:opacity-90 transition-opacity">Renew Loan</button>
+<button class="border border-outline text-secondary px-6 py-2 rounded-lg font-label-bold text-label-md hover:bg-secondary/5 transition-colors">Dismiss</button>
+</div>
+</div>
+</div>
+<!-- Success/Verified Card -->
+<div class="notification-card bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-container-padding flex gap-gutter shadow-sm">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-on-tertiary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-body-lg text-primary">Return Verified</h3>
+<span class="font-label-md text-on-surface-variant">5h ago</span>
+</div>
+<p class="font-body-md text-on-surface-variant mt-1">Return verified for <span class="font-semibold text-on-surface">"The Silent Archive"</span>. Thank you for returning your items on time.</p>
+</div>
+</div>
+<!-- Info/Announcement Card -->
+<div class="notification-card bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-container-padding flex gap-gutter shadow-sm overflow-hidden relative">
+<div class="absolute top-0 right-0 w-24 h-24 -mr-8 -mt-8 bg-secondary-container/20 rounded-full blur-2xl"></div>
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center relative z-10">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">schedule</span>
+</div>
+<div class="flex-grow relative z-10">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-body-lg text-primary">Schedule Update</h3>
+<span class="font-label-md text-on-surface-variant">Yesterday</span>
+</div>
+<p class="font-body-md text-on-surface-variant mt-1">New library hours starting next Monday. We are extending weekend hours until 10 PM for finals week.</p>
+<div class="mt-stack-md">
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-lg font-label-bold text-label-md hover:opacity-90 transition-opacity">View Full Schedule</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Earlier Notifications Section -->
+<section class="mt-stack-lg opacity-70">
+<h2 class="font-headline-md text-body-lg text-on-surface-variant mb-stack-md">Earlier this week</h2>
+<div class="space-y-stack-sm">
+<!-- Generic List Item for older notifications -->
+<div class="bg-surface-container-low rounded-lg p-stack-md flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-outline">history</span>
+<div class="flex-grow">
+<p class="font-body-md text-on-surface-variant">Your reservation for "Advanced Robotics" is now available at the front desk.</p>
+</div>
+<span class="font-label-md text-outline">3d ago</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-stack-md flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-outline">bookmark</span>
+<div class="flex-grow">
+<p class="font-body-md text-on-surface-variant">New arrival in your favorite genre: "Digital Ethics in the 21st Century".</p>
+</div>
+<span class="font-label-md text-outline">5d ago</span>
+</div>
+</div>
+</section>
+<!-- Illustration / Empty State Placeholder (Visual Interest) -->
+<div class="mt-stack-lg flex flex-col items-center justify-center py-12">
+<div class="w-32 h-32 rounded-full overflow-hidden mb-stack-md">
+<img class="w-full h-full object-cover grayscale opacity-40" data-alt="A clean, minimalist 3D isometric illustration of a stack of books with a glowing digital bell icon hovering above them. The style is professional and academic with a primary palette of deep blues and soft whites, set against a calm university library background. Soft lighting, high-quality render." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkAE3O2-XAF7lXUTvUL3qGgC_wIr6YL4Zwidw5YkvFvXYgZXc5UlCk7vT2MPClJT12Xze3Oy9KF5nmfpZVhB0JQzgVVah3dNL7oRSbv0dpqo4pjm255b9Xx0EpGOIiu4UIUzW26wHz_whC0L_ezfDjN3iO1MxXfcRTp4UFYQOhIoFH4bkrork6RGKcSFpY6FUtKphspJKt62NCED4PHEDk7uq5w52o7uv6OvEAsTcvz1PSt6OVjfnDO4QgFjFhmq9RObZrDIW0iYg">
+</div>
+<p class="font-label-md text-outline text-center">You're all caught up with your library activity.</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container h-20 pb-safe flex justify-around items-center transition-transform duration-150 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:text-primary transition-colors" href="{{DATA:SCREEN:SCREEN_42}}">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:text-primary transition-colors" href="{{DATA:SCREEN:SCREEN_5}}">
+<span class="material-symbols-outlined mb-1">library_books</span>
+<span class="font-label-md text-label-md">Catalog</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:text-primary transition-colors" href="{{DATA:SCREEN:SCREEN_18}}"><span class="material-symbols-outlined mb-1">history</span><span class="font-label-md text-label-md">Activity</span></a>
+<!-- Active Tab: Profile/Account logically covers Notifications -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 transition-transform active:scale-95" href="{{DATA:SCREEN:SCREEN_21}}">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for notification cards
+        document.querySelectorAll('.notification-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.classList.add('opacity-80');
+                setTimeout(() => this.classList.remove('opacity-80'), 150);
+            });
+        });
+
+        // Detect scroll to add slight shadow to top app bar
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-md');
+                header.classList.remove('bg-surface');
+                header.classList.add('bg-white');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.add('bg-surface');
+                header.classList.remove('bg-white');
+            }
+        });
+    </script>
+
+
+</body></html>

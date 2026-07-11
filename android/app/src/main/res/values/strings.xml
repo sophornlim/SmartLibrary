@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Library</string>
+    <string name="welcome_message">Welcome to Smart Library</string>
+    <string name="welcome_back">Welcome back, %1$s</string>
+    <string name="dashboard_subtitle">Here\'s what\'s happening at the library today.</string>
+    <string name="total_books">Total Books</string>
+    <string name="borrowed">Borrowed</string>
+    <string name="available">Available</string>
+    <string name="overdue">Overdue</string>
+    <string name="recent_activity">Recent Activity</string>
+    <string name="view_all">View All</string>
+    <string name="actions">Actions</string>
+    <string name="add_new_book">Add New Book</string>
+    <string name="scan_catalog">Scan Catalog</string>
+    <string name="menu_notifications">Notifications</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_catalog">Catalog</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_profile">Profile</string>
+    <string name="by_author">by %1$s</string>
+    <string name="create_account">Create Account</string>
+</resources>

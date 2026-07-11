@@ -1,0 +1,301 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Lumina Library - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#081b3a",
+                    "on-background": "#1b1b1e",
+                    "secondary-container": "#accaff",
+                    "on-secondary-container": "#375582",
+                    "tertiary-container": "#123217",
+                    "primary": "#031635",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#001c06",
+                    "surface-container-high": "#e9e7eb",
+                    "outline-variant": "#c5c6cf",
+                    "on-tertiary-fixed": "#012108",
+                    "inverse-on-surface": "#f2f0f3",
+                    "primary-container": "#1a2b4b",
+                    "on-primary-fixed-variant": "#364768",
+                    "surface-variant": "#e4e2e5",
+                    "on-surface-variant": "#44474e",
+                    "tertiary-fixed-dim": "#abd0a9",
+                    "on-tertiary-fixed-variant": "#2e4e30",
+                    "on-tertiary-container": "#789c78",
+                    "surface-bright": "#fbf8fc",
+                    "primary-fixed": "#d8e2ff",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#284774",
+                    "secondary": "#415f8d",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#b6c6ef",
+                    "background": "#fbf8fc",
+                    "surface-dim": "#dbd9dc",
+                    "secondary-fixed-dim": "#aac8fc",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#4e5e81",
+                    "on-surface": "#1b1b1e",
+                    "inverse-primary": "#b6c6ef",
+                    "tertiary-fixed": "#c6edc4",
+                    "on-secondary-fixed": "#001b3c",
+                    "surface-container-highest": "#e4e2e5",
+                    "on-primary-container": "#8293b8",
+                    "surface-container-low": "#f5f3f6",
+                    "surface-container": "#efedf0",
+                    "outline": "#75777f",
+                    "surface": "#fbf8fc",
+                    "secondary-fixed": "#d5e3ff",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#303033"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "stack-lg": "32px",
+                    "gutter": "16px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        display: inline-block;
+        line-height: 1;
+        text-transform: none;
+        letter-spacing: normal;
+        word-wrap: normal;
+        white-space: nowrap;
+        direction: ltr;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .m3-list-item:active { background-color: rgba(0, 0, 0, 0.08); }
+      @media (prefers-color-scheme: dark) {
+        .m3-list-item:active { background-color: rgba(255, 255, 255, 0.08); }
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-20 md:pb-0">
+<!-- M3 Small Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center h-16 px-4 bg-surface shadow-sm md:shadow-none">
+<div class="flex items-center gap-4 w-full"><button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant" onclick="history.back()"><span class="material-symbols-outlined">arrow_back</span></button>
+<button class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 active:opacity-80 transition-opacity" onclick="window.location.href='{{DATA:SCREEN:SCREEN_10}}'">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8V55HbGvpU4GDHsOrtZXjxtfegFe4KRwR-9z-5qR0mmZJlA3Xhn_9fm-y8sb0vXDPePRfXa216628rf04gqSZKhplPm7MkHEDKoZbUI9C585fK7LGWIpcQqNGH8-vZMDoQTf51o0L45sjtfdNcsaS5RqE1UTtfYKktSll7Rh-Ob0ezyJ2OlZlXjStPDY1AEv1is9zDImsGZ-apoawW5Win1p2hIZaGymcCP8pvErfdarRe0C2SzjeX-GkbT1C8-hhAfWAfQndXoM">
+</button>
+<h1 class="text-headline-md font-semibold text-on-surface flex-grow">Lumina Library</h1>
+<a href="{{DATA:SCREEN:SCREEN_20}}" class="w-12 h-12 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></a>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-20 px-4 max-w-[1200px] mx-auto space-y-8 pb-12">
+<!-- Greeting Section -->
+<section class="space-y-1">
+<h2 class="text-[32px] leading-10 font-bold text-on-surface">Welcome back, Sarah</h2>
+<p class="text-body-lg text-on-surface-variant">Here's what's happening at the library today.</p>
+</section>
+<!-- Metrics Cards (M3 Surface Container) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Total Books -->
+<div class="bg-surface-container p-4 rounded-2xl flex flex-col justify-between h-36">
+<div class="flex justify-between items-start">
+<span class="text-label-bold text-on-surface-variant uppercase tracking-wider">Total Books</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="library_books">library_books</span>
+</div>
+<div class="text-[32px] font-semibold text-on-surface">12,482</div>
+</div>
+<!-- Borrowed -->
+<div class="bg-surface-container p-4 rounded-2xl flex flex-col justify-between h-36">
+<div class="flex justify-between items-start">
+<span class="text-label-bold text-on-surface-variant uppercase tracking-wider">Borrowed</span>
+<span class="material-symbols-outlined text-secondary" data-icon="auto_stories">auto_stories</span>
+</div>
+<div class="text-[32px] font-semibold text-on-surface">3,120</div>
+</div>
+<!-- Available -->
+<div class="bg-surface-container p-4 rounded-2xl flex flex-col justify-between h-36">
+<div class="flex justify-between items-start">
+<span class="text-label-bold text-on-surface-variant uppercase tracking-wider">Available</span>
+<span class="material-symbols-outlined text-tertiary-container text-on-tertiary-container" data-icon="check_circle">check_circle</span>
+</div>
+<div class="text-[32px] font-semibold text-on-surface">9,362</div>
+</div>
+<!-- Overdue -->
+<div class="bg-surface-container p-4 rounded-2xl flex flex-col justify-between h-36">
+<div class="flex justify-between items-start">
+<span class="text-label-bold text-on-surface-variant uppercase tracking-wider">Overdue</span>
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div class="text-[32px] font-semibold text-on-surface">42</div>
+</div>
+</section>
+<!-- Secondary Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Recent Activity (M3 List Item Patterns) -->
+<div class="lg:col-span-2 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-md font-semibold text-on-surface">Recent Activity</h3>
+<button class="text-label-bold text-primary px-3 py-2 rounded-full hover:bg-primary/5 active:bg-primary/10 transition-colors" onclick="window.location.href='{{DATA:SCREEN:SCREEN_11}}'">View All</button>
+</div>
+<div class="bg-surface rounded-2xl overflow-hidden border border-outline-variant">
+<!-- Activity Item 1 -->
+<div class="flex items-center gap-4 p-4 m3-list-item transition-colors border-b border-outline-variant last:border-b-0">
+<div class="w-10 h-14 bg-surface-container-high rounded flex-shrink-0">
+<img alt="The Silent Archive" class="w-full h-full object-cover rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbHee-w1OsbNxeMkJJgnOHDzFpnS6hLJg7_kWMH88TzcxCGJAWIOoHdyXS_TXiEzYS81TjhZXGdvBGS12O6sIfIHRPgYOeSgEv39kOXQJJQ7qh83P61gWqVjw5Kzeyfchk_N2-LaJcKnKN2QuSX9p_qIGWGuFjep03gxcuYl-EJyLVM05iLrCvDPzOG_AUH_HeKiSRZQYLw8KGvJFh8-fuMRkgqFcKTUOGka5jK_wyzSxIFoFAe17bVltTL8g0ZHmTW4KX36dJuGk">
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="text-body-lg font-semibold text-on-surface truncate">The Silent Archive</h4>
+<p class="text-body-md text-on-surface-variant truncate">Borrowed by James Wilson</p>
+</div>
+<div class="text-right flex-shrink-0">
+<div class="text-label-md text-on-surface-variant">2 mins ago</div>
+<span class="inline-block mt-1 px-2 py-0.5 text-[11px] font-semibold rounded bg-secondary-container text-on-secondary-container">Issued</span>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="flex items-center gap-4 p-4 m3-list-item transition-colors border-b border-outline-variant last:border-b-0">
+<div class="w-10 h-14 bg-surface-container-high rounded flex-shrink-0">
+<img alt="Digital Architectures" class="w-full h-full object-cover rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7ij6SiMjFlKjbPpRw7ZztjdCsj89pwDnaq8cQesYP0IWFDKSf3z823wJRsV-mUVN2952AkFqRR1dP79eqnBnOkFYHDQs6M1kcgxRHs5icPk9UQ0ca7BsTG3cXemGpvsFbf3aXa10puqyHot7vDfw_HjqlnZO4u2IWGNmSrQPGyZ8c1jgndmZu29-c4RwfNrZFM02PuMwrSsuE8Qxlg4hzNMzVQr7EUft3mKOz_odMmcMaVZh1gsK1RI4qhiI8TpR57LDFNmhKKzE">
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="text-body-lg font-semibold text-on-surface truncate">Digital Architectures</h4>
+<p class="text-body-md text-on-surface-variant truncate">Returned by Elena Rodriguez</p>
+</div>
+<div class="text-right flex-shrink-0">
+<div class="text-label-md text-on-surface-variant">15 mins ago</div>
+<span class="inline-block mt-1 px-2 py-0.5 text-[11px] font-semibold rounded bg-tertiary-container text-on-tertiary-container">Returned</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions & Audit Banner -->
+<div class="space-y-6">
+<h3 class="text-headline-md font-semibold text-on-surface">Actions</h3>
+<div class="bg-surface-container-low rounded-2xl p-2 space-y-1">
+<button class="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-surface-container-high transition-colors text-left" onclick="window.location.href='{{DATA:SCREEN:SCREEN_23}}'">
+<span class="material-symbols-outlined text-primary" data-icon="add_circle">add_circle</span>
+<div class="flex-grow">
+<p class="text-body-lg font-semibold text-on-surface">Add New Book</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-surface-container-high transition-colors text-left" onclick="void(0)">
+<span class="material-symbols-outlined text-primary" data-icon="barcode_scanner">barcode_scanner</span>
+<div class="flex-grow">
+<p class="text-body-lg font-semibold text-on-surface">Scan Catalog</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-surface-container-high transition-colors text-left" onclick="void(0)">
+<span class="material-symbols-outlined text-primary" data-icon="person_add">person_add</span>
+<div class="flex-grow">
+<p class="text-body-lg font-semibold text-on-surface">New Member</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<!-- M3 Banner Card (Inventory Audit) -->
+<div class="bg-primary-container text-on-primary-container rounded-2xl p-6 relative overflow-hidden">
+<div class="relative z-10 space-y-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+<h4 class="text-headline-md font-semibold">Inventory Audit</h4>
+</div>
+<p class="text-body-md leading-relaxed opacity-90">Next scheduled system-wide audit begins in 4 days. Please ensure all manual records are synced before Friday evening.</p>
+<div class="flex justify-end pt-2">
+<button class="px-6 py-2.5 bg-primary text-on-primary rounded-full text-label-bold font-semibold active:scale-95 transition-transform">Get Started</button>
+</div>
+</div>
+<!-- M3 decorative shape -->
+<div class="absolute -right-12 -bottom-12 w-40 h-40 bg-on-primary-container/10 rounded-full"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- M3 Navigation Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 h-20 bg-surface-container border-t border-outline-variant flex justify-around items-center px-4">
+<a class="flex flex-col items-center gap-1 group" href="{{DATA:SCREEN:SCREEN_42}}">
+<div class="w-16 h-8 flex items-center justify-center rounded-full bg-secondary-container text-on-secondary-container transition-all">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+</div>
+<span class="text-label-md font-medium text-on-surface">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="{{DATA:SCREEN:SCREEN_5}}">
+<div class="w-16 h-8 flex items-center justify-center rounded-full group-hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+</div>
+<span class="text-label-md font-medium text-on-surface-variant">Catalog</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="{{DATA:SCREEN:SCREEN_18}}">
+<div class="w-16 h-8 flex items-center justify-center rounded-full group-hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="history">history</span>
+</div>
+<span class="text-label-md font-medium text-on-surface-variant">Activity</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="{{DATA:SCREEN:SCREEN_21}}">
+<div class="w-16 h-8 flex items-center justify-center rounded-full group-hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="person">person</span>
+</div>
+<span class="text-label-md font-medium text-on-surface-variant">Profile</span>
+</a>
+</nav>
+<!-- Contextual FAB (M3 Large FAB style) -->
+<button class="md:hidden fixed bottom-24 right-4 w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-lg flex items-center justify-center active:scale-95 transition-all z-40" onclick="window.location.href='{{DATA:SCREEN:SCREEN_3}}'">
+<span class="material-symbols-outlined text-[28px]" data-icon="add">add</span>
+</button>
+<script>
+        // Material Symbols fill handling
+        document.querySelectorAll('.material-symbols-outlined[data-weight="fill"]').forEach(icon => {
+            icon.style.fontVariationSettings = "'FILL' 1";
+        });
+    </script>
+
+
+
+
+
+
+</body></html>

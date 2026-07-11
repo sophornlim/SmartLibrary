@@ -1,0 +1,315 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Lumina Library - Catalog</title>
+<!-- Google Fonts: Inter & Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#081b3a",
+                    "on-background": "#1b1b1e",
+                    "secondary-container": "#accaff",
+                    "on-secondary-container": "#375582",
+                    "tertiary-container": "#123217",
+                    "primary": "#031635",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#001c06",
+                    "surface-container-high": "#e9e7eb",
+                    "outline-variant": "#c5c6cf",
+                    "on-tertiary-fixed": "#012108",
+                    "inverse-on-surface": "#f2f0f3",
+                    "primary-container": "#1a2b4b",
+                    "on-primary-fixed-variant": "#364768",
+                    "surface-variant": "#e4e2e5",
+                    "on-surface-variant": "#44474e",
+                    "tertiary-fixed-dim": "#abd0a9",
+                    "on-tertiary-fixed-variant": "#2e4e30",
+                    "on-tertiary-container": "#789c78",
+                    "surface-bright": "#fbf8fc",
+                    "primary-fixed": "#d8e2ff",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#284774",
+                    "secondary": "#415f8d",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#b6c6ef",
+                    "background": "#fbf8fc",
+                    "surface-dim": "#dbd9dc",
+                    "secondary-fixed-dim": "#aac8fc",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#4e5e81",
+                    "on-surface": "#1b1b1e",
+                    "inverse-primary": "#b6c6ef",
+                    "tertiary-fixed": "#c6edc4",
+                    "on-secondary-fixed": "#001b3c",
+                    "surface-container-highest": "#e4e2e5",
+                    "on-primary-container": "#8293b8",
+                    "surface-container-low": "#f5f3f6",
+                    "surface-container": "#efedf0",
+                    "outline": "#75777f",
+                    "surface": "#fbf8fc",
+                    "secondary-fixed": "#d5e3ff",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#303033"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "3xl": "1.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "stack-lg": "32px",
+                    "gutter": "16px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #fbf8fc; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body { min-height: 100dvh; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- M3 Small TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex items-center gap-4"><button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors active:scale-95" onclick="window.location.href='{{DATA:SCREEN:SCREEN_42}}'">
+  <span class="material-symbols-outlined text-on-surface-variant">arrow_back</span>
+</button>
+<button class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant active:scale-95 transition-transform" onclick="window.location.href='{{DATA:SCREEN:SCREEN_10}}'">
+<img alt="Librarian Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAjYRwTyrnNa6e0u6K2irvYco6811ZEvTTDG4Cjmzo-p9togMhjnOTuDxlik47iUjX_dbQxfNL9PLUXO3P_BnW88AvezkLr45R5mzET0ZY3Z3nAbfQ9rKvH2k5rGWDlXJHaDG6yF0N9jFCII2C3Z6jEYKCrtE07PRfnVxUbd2um8fmCEB7PoPpJgEOJB1o0Z5SDgsmzgTTDEnCqIiHfzsPUrasqCXHMNhPnBBZUh21YH9PNeIZ7iBroGDnPpDWBIZSEo7_ZNtd-00">
+</button>
+<h1 class="text-headline-md font-semibold text-on-surface">Lumina Library</h1>
+</div>
+<div class="flex items-center">
+<button class="w-12 h-12 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors" onclick="window.location.href='{{DATA:SCREEN:SCREEN_42}}'">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-24 px-4 max-w-7xl mx-auto min-h-screen">
+<!-- M3 Search Bar -->
+<section class="mb-6">
+<div class="relative flex items-center w-full h-14 bg-surface-container-high rounded-full px-4 group focus-within:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-on-surface-variant mr-3">search</span>
+<input class="flex-grow bg-transparent border-none focus:ring-0 text-body-lg text-on-surface placeholder-on-surface-variant" placeholder="Search by title, author, or ISBN..." type="text">
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant text-on-surface-variant">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+</div>
+<!-- M3 Filter Chips -->
+<div class="flex gap-2 mt-4 overflow-x-auto no-scrollbar py-1">
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-lg bg-secondary-container text-on-secondary-container border border-outline-variant text-label-bold whitespace-nowrap transition-colors">
+<span class="material-symbols-outlined text-[18px] fill">check</span>
+                    All Books
+                </button>
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface-variant border border-outline text-label-bold whitespace-nowrap hover:bg-surface-variant transition-colors">
+                    Science
+                </button>
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface-variant border border-outline text-label-bold whitespace-nowrap hover:bg-surface-variant transition-colors">
+                    History
+                </button>
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface-variant border border-outline text-label-bold whitespace-nowrap hover:bg-surface-variant transition-colors">
+                    Fiction
+                </button>
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface-variant border border-outline text-label-bold whitespace-nowrap hover:bg-surface-variant transition-colors">
+                    Technology
+                </button>
+</div>
+</section>
+<!-- Catalog Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- M3 Outlined Book Card 1 -->
+<div class="cursor-pointer bg-surface-container-lowest rounded-2xl border border-outline-variant overflow-hidden flex flex-col hover:shadow-md transition-shadow group" onclick="window.location.href='{{DATA:SCREEN:SCREEN_7}}'">
+<div class="relative w-full aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img alt="The Quantum Frontier cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN2Rmhci-eVApzvT4z3lfc2nT6QIPYaE3CVOvFuLw1uGUkZb3fUokgElHp_WCAoB0yuFm-z3MW2dHQoGSa0TGU57RVeyyjYyF33t5YrHDqqTAjVl3vUj3uLOMTsI02ovcLkdHOoY8xlcQPKcpIToSF1-8pPdxOCuEhONOg25xW-In8G9u3yISM2P2hxNxAfAeuEOjkNSi5V15iiv-HDnIjbSx6aWRd3VAFVK2d1m1fUegYoVG1qUUy8z8O1Fl7DdGgK1KD8gwejO4">
+<div class="absolute top-3 right-3">
+<span class="px-2 py-1 bg-tertiary-container text-tertiary-fixed-dim text-[11px] font-bold rounded-md uppercase">Available</span>
+</div>
+</div>
+<div class="p-4 flex flex-col gap-1">
+<p class="text-label-md text-secondary font-medium tracking-wide uppercase">Science</p>
+<h3 class="text-headline-md text-on-surface line-clamp-1">The Quantum Frontier</h3>
+<p class="text-body-md text-on-surface-variant">Dr. Helena Vance</p>
+</div>
+</div>
+<!-- M3 Outlined Book Card 2 -->
+<div class="cursor-pointer bg-surface-container-lowest rounded-2xl border border-outline-variant overflow-hidden flex flex-col hover:shadow-md transition-shadow group" onclick="window.location.href='{{DATA:SCREEN:SCREEN_7}}'">
+<div class="relative w-full aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img alt="Echoes of Antiquity cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRczRG1C_uHXGLRspPw1Icaw5RUNlCzjWHFqpWho25qZzeSQlu_0Oiic7yRxd-Z10kW9c7Cnp1hGmgK4Ib4NBf-GV1DBkdcAsw3U7THTAAZICuPjlbCCq8-ILHKgoxe8hVDOM2026WEXRpe3Dffn53RasZk11eARdzXLstahPIbgX4EKQjVrESDKh_zLs4hfsK3o-MFQTRhFB-SDGg4PXQLzVWCe465rQfHq0v3X61kE9U8bCAducu9Sh7-dhJTnysLzF8h_w97bc">
+<div class="absolute top-3 right-3">
+<span class="px-2 py-1 bg-error-container text-on-error-container text-[11px] font-bold rounded-md uppercase">Issued</span>
+</div>
+</div>
+<div class="p-4 flex flex-col gap-1">
+<p class="text-label-md text-secondary font-medium tracking-wide uppercase">History</p>
+<h3 class="text-headline-md text-on-surface line-clamp-1">Echoes of Antiquity</h3>
+<p class="text-body-md text-on-surface-variant">Marcus Aurelius Thorne</p>
+</div>
+</div>
+<!-- M3 Outlined Book Card 3 -->
+<div class="cursor-pointer bg-surface-container-lowest rounded-2xl border border-outline-variant overflow-hidden flex flex-col hover:shadow-md transition-shadow group" onclick="window.location.href='{{DATA:SCREEN:SCREEN_7}}'">
+<div class="relative w-full aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img alt="Neon Solace cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5IBrFKBijuVkhmSKYxcwBPtfLO6wz5c8pnb8msipLFgk1ocMmQFtRivV2ELqnCuPi930j0lFWquiQn-Q4InYLehPRwVc-M0fL2oXkKoOBk5MNh3v9E69udrjZeVmtMVrvcEW3_i1V_OZgJ3TACEn5H7FVxlMTTPnw1lC7UhT51IPeQuubQvL7EBgRMzISBiT5dqnv28ET3kdkxh945us8Hewn7L3uH9wASBpfMX7kMc3RvgUibWQ1ZRckju-SJk-nwMPm7KDSe1c">
+<div class="absolute top-3 right-3">
+<span class="px-2 py-1 bg-secondary text-on-secondary text-[11px] font-bold rounded-md uppercase">Overdue</span>
+</div>
+</div>
+<div class="p-4 flex flex-col gap-1">
+<p class="text-label-md text-secondary font-medium tracking-wide uppercase">Fiction</p>
+<h3 class="text-headline-md text-on-surface line-clamp-1">Neon Solace</h3>
+<p class="text-body-md text-on-surface-variant">S. J. Aris</p>
+</div>
+</div>
+<!-- M3 Outlined Book Card 4 -->
+<div class="cursor-pointer bg-surface-container-lowest rounded-2xl border border-outline-variant overflow-hidden flex flex-col hover:shadow-md transition-shadow group" onclick="window.location.href='{{DATA:SCREEN:SCREEN_7}}'">
+<div class="relative w-full aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img alt="Urban Symmetry cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEHcFkk3diT6bb3q4VW_U8pEtej-5juFml6zIwdSRqwgInq2e-0brjj33ECDR3HAO46ixq75ahiVKmfV3G1CDvCUzTJWEsIYc1jMR5Plsks3p2LKp9YFPyfdjkbKoJ191vmYaU8pW8hsJrIIUGCnzy_66tPcyQ63HKoqUNvlf5bKEc571beS_lSttd-ES8NJpyrPqLUXEPtPaeU-WxTEexJ846JFV5Vci8sUwDcqmASKfH2zSaRke-y7TeKuCd_JdgnncXqx5jRNM">
+<div class="absolute top-3 right-3">
+<span class="px-2 py-1 bg-tertiary-container text-tertiary-fixed-dim text-[11px] font-bold rounded-md uppercase">Available</span>
+</div>
+</div>
+<div class="p-4 flex flex-col gap-1">
+<p class="text-label-md text-secondary font-medium tracking-wide uppercase">Arts</p>
+<h3 class="text-headline-md text-on-surface line-clamp-1">Urban Symmetry</h3>
+<p class="text-body-md text-on-surface-variant">Lydia Sterling</p>
+</div>
+</div>
+<!-- M3 Outlined Book Card 5 -->
+<div class="cursor-pointer bg-surface-container-lowest rounded-2xl border border-outline-variant overflow-hidden flex flex-col hover:shadow-md transition-shadow group" onclick="window.location.href='{{DATA:SCREEN:SCREEN_7}}'">
+<div class="relative w-full aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img alt="The Algorithmic Mind cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApe1MQodNJ03cvUbGtpxVy1bfvfXSytAuLvdmeCQfrhnTovdEz4soAwK2Ou9CgtMevJuS8dOZLkbaI6n96moqx3q_Ry3SrKZUPb2szPcjrhn_Ivq0SyzEyYurdBumZ1FDexTbuLcywogRSkccJGs5Q7rrV7YqljIPA4e4U3UF_3_gaHo9UiOtv7fEGnPZ9IneW6WOy6hMGNd8NwYR593vtkpQ2EUxOzgHk_QVKXZdC_kzOFmVRVRaxSAsEZhrwmRWJzFze5Cim2KQ">
+<div class="absolute top-3 right-3">
+<span class="px-2 py-1 bg-tertiary-container text-tertiary-fixed-dim text-[11px] font-bold rounded-md uppercase">Available</span>
+</div>
+</div>
+<div class="p-4 flex flex-col gap-1">
+<p class="text-label-md text-secondary font-medium tracking-wide uppercase">Technology</p>
+<h3 class="text-headline-md text-on-surface line-clamp-1">The Algorithmic Mind</h3>
+<p class="text-body-md text-on-surface-variant">Prof. Alan Chen</p>
+</div>
+</div>
+<!-- M3 Outlined Book Card 6 -->
+<div class="cursor-pointer bg-surface-container-lowest rounded-2xl border border-outline-variant overflow-hidden flex flex-col hover:shadow-md transition-shadow group" onclick="window.location.href='{{DATA:SCREEN:SCREEN_7}}'">
+<div class="relative w-full aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img alt="The Weight of Silence cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmaMqaGV2co2gjrH9SdBrGvvtaiFt4LKt2RQ630oGjfloDU8QojwshgYWFVU9JuWfKPPNjVvFqrYsu0MCjlxhMaKYW0vLbzleFRtMe9NwEwZ8RCMUDC-MQjoHPl-E_mLBkWh1Nk9JfFfNGK60vJ-s_HjKMZUK4FGwfzCK2729eISSHyYVWuzJ3AxgVOaqO4ybTHR4gD3K6BhXmkEYCMIrwgU43k3Pm-A0tAvuHuCltvxTMBmqnIbLNW5d3pZ1TuhJsjvOxky7SXMU">
+<div class="absolute top-3 right-3">
+<span class="px-2 py-1 bg-tertiary-container text-tertiary-fixed-dim text-[11px] font-bold rounded-md uppercase">Available</span>
+</div>
+</div>
+<div class="p-4 flex flex-col gap-1">
+<p class="text-label-md text-secondary font-medium tracking-wide uppercase">Philosophy</p>
+<h3 class="text-headline-md text-on-surface line-clamp-1">The Weight of Silence</h3>
+<p class="text-body-md text-on-surface-variant">Eleanor Rigby</p>
+</div>
+</div>
+</section>
+</main>
+<!-- M3 Standard FAB -->
+<button class="fixed bottom-24 right-4 w-14 h-14 bg-primary-container text-on-primary-container rounded-2xl shadow-lg flex items-center justify-center hover:shadow-xl active:scale-95 transition-all z-40" onclick="window.location.href='{{DATA:SCREEN:SCREEN_3}}'">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+<!-- M3 Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-stretch h-20 bg-surface-container border-t border-outline-variant px-2">
+<button class="flex-1 flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:bg-surface-variant/50 rounded-xl transition-colors" onclick="window.location.href='{{DATA:SCREEN:SCREEN_42}}'">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-medium">Dashboard</span>
+</button>
+<button class="flex-1 flex flex-col items-center justify-center gap-1 group relative" onclick="window.location.href='{{DATA:SCREEN:SCREEN_5}}'">
+<div class="bg-secondary-container text-on-secondary-container px-5 py-1 rounded-full flex items-center justify-center mb-0.5">
+<span class="material-symbols-outlined fill">search</span>
+</div>
+<span class="text-label-md font-bold text-on-surface">Catalog</span>
+</button>
+<button class="flex-1 flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:bg-surface-variant/50 rounded-xl transition-colors" onclick="window.location.href='{{DATA:SCREEN:SCREEN_18}}'">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-md font-medium">Activity</span>
+</button>
+<button class="flex-1 flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:bg-surface-variant/50 rounded-xl transition-colors" onclick="window.location.href='{{DATA:SCREEN:SCREEN_21}}'">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md font-medium">Profile</span>
+</button>
+</nav>
+<script>
+        // Micro-interactions for M3 Filter Chips
+        const filterButtons = document.querySelectorAll('section button.whitespace-nowrap');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+                    b.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'border-outline');
+                    const icon = b.querySelector('.material-symbols-outlined');
+                    if(icon) icon.remove();
+                });
+                btn.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'border-outline');
+                btn.classList.add('bg-secondary-container', 'text-on-secondary-container');
+                if(!btn.querySelector('.material-symbols-outlined')){
+                    btn.insertAdjacentHTML('afterbegin', '<span class="material-symbols-outlined text-[18px] fill">check</span>');
+                }
+            });
+        });
+
+        // Search filtering logic
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('section.grid > div.cursor-pointer');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const author = card.querySelector('p:last-child').textContent.toLowerCase();
+                if (title.includes(query) || author.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+
+
+
+
+
+</body></html>
