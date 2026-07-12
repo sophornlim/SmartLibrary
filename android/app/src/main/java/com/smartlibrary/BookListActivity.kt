@@ -100,25 +100,16 @@ class BookListActivity : AppCompatActivity() {
                             Intent(this, ActivityActivity::class.java).apply {
                                 putExtra("USER_ROLE", userRole)
                                 putExtra("USER_NAME", userName)
-                            }
+                            },
                         )
                         finish()
-                        true
-                    }
-                    R.id.nav_profile -> {
-                        startActivity(
-                            Intent(this, ProfileActivity::class.java).apply {
-                                putExtra("USER_ROLE", userRole)
-                                putExtra("USER_NAME", userName)
-                            }
-                        )
                         true
                     }
                     else -> false
                 }
             }
         }
-else {
+        else {
             // Normal user: hide bottom nav because they only have one screen (Catalog)
             bottomNav.visibility = View.GONE
         }

@@ -78,7 +78,8 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/ic_book"
-                            app:tint="@color/chart_blue" />
+                            app:tint="@color/chart_blue"
+                            android:contentDescription="@string/total_books" />
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -91,7 +92,7 @@
                             android:id="@+id/tvTotalBooksCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="12,482"
+                            android:text="@string/total_books_count"
                             android:textSize="24sp"
                             android:textStyle="bold"
                             android:textColor="@color/chart_blue" />
@@ -116,12 +117,13 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/ic_notifications"
-                            app:tint="@color/chart_green" />
+                            app:tint="@color/chart_green"
+                            android:contentDescription="@string/available" />
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="Available"
+                            android:text="@string/available"
                             android:textSize="12sp"
                             android:textStyle="bold"
                             android:textColor="@color/text_sub" />
@@ -129,7 +131,7 @@
                             android:id="@+id/tvAvailableCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="9,362"
+                            android:text="@string/available_count"
                             android:textSize="24sp"
                             android:textStyle="bold"
                             android:textColor="@color/chart_green" />
@@ -154,12 +156,13 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/ic_history"
-                            app:tint="@color/chart_orange" />
+                            app:tint="@color/chart_orange"
+                            android:contentDescription="@string/borrowed" />
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="Borrowed"
+                            android:text="@string/borrowed"
                             android:textSize="12sp"
                             android:textStyle="bold"
                             android:textColor="@color/text_sub" />
@@ -167,7 +170,7 @@
                             android:id="@+id/tvBorrowedCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="3,120"
+                            android:text="@string/borrowed_count_value"
                             android:textSize="24sp"
                             android:textStyle="bold"
                             android:textColor="@color/chart_orange" />
@@ -192,12 +195,13 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/ic_lock"
-                            app:tint="@color/chart_red" />
+                            app:tint="@color/chart_red"
+                            android:contentDescription="@string/overdue" />
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="Overdue"
+                            android:text="@string/overdue"
                             android:textSize="12sp"
                             android:textStyle="bold"
                             android:textColor="@color/text_sub" />
@@ -205,7 +209,7 @@
                             android:id="@+id/tvOverdueCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="42"
+                            android:text="@string/overdue_count_value"
                             android:textSize="24sp"
                             android:textStyle="bold"
                             android:textColor="@color/chart_red" />
@@ -218,7 +222,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:text="Library Usage"
+                android:text="@string/library_usage"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:textColor="@color/text_main" />
@@ -278,10 +282,6 @@
                 app:cardCornerRadius="16dp"
                 app:strokeColor="@color/card_blue"
                 app:strokeWidth="1dp">
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
                     <!-- Activity Item 1 -->
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -300,7 +300,8 @@
                                 android:layout_height="match_parent"
                                 android:src="@drawable/ic_book"
                                 android:padding="8dp"
-                                app:tint="@color/chart_blue" />
+                                app:tint="@color/chart_blue"
+                                android:contentDescription="@string/dummy_activity_title" />
                         </com.google.android.material.card.MaterialCardView>
                         <LinearLayout
                             android:layout_width="0dp"
@@ -311,23 +312,22 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="The Silent Archive"
+                                android:text="@string/dummy_activity_title"
                                 android:textStyle="bold"
                                 android:textColor="@color/text_main" />
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Borrowed by James Wilson"
+                                android:text="@string/dummy_activity_subtitle"
                                 android:textColor="@color/text_sub" />
                         </LinearLayout>
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="2 mins ago"
+                            android:text="@string/dummy_activity_time"
                             android:textSize="12sp"
                             android:textColor="@color/text_sub" />
                     </LinearLayout>
-                </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <View android:layout_width="match_parent" android:layout_height="100dp" />

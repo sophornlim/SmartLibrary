@@ -46,4 +46,19 @@
     <string name="dummy_request_status">Waiting for librarian approval</string>
     <string name="add_category">Add Category</string>
     <string name="add_user">Add User</string>
+    <string name="update_book">Update Book</string>
+    <string name="total_books_count">12,482</string>
+    <string name="available_count">9,362</string>
+    <string name="borrowed_count_value">3,120</string>
+    <string name="overdue_count_value">42</string>
+    <string name="library_usage">Library Usage</string>
+    <string name="dummy_activity_title">The Silent Archive</string>
+    <string name="dummy_activity_subtitle">Borrowed by James Wilson</string>
+    <string name="dummy_activity_time">2 mins ago</string>
+    <string name="welcome_back_title">Welcome Back</string>
+    <string name="login_subtitle">Enter your credentials to access your library account.</string>
+    <string name="login">Login</string>
+    <string name="or">OR</string>
+    <string name="login_footer">By logging in, you agree to Smart Library\'s Terms of Service and Privacy Policy.</string>
+    <string name="nav_inventory">Inventory</string>
 </resources>

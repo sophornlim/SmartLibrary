@@ -19,7 +19,8 @@
             android:layout_height="64dp"
             android:layout_marginTop="48dp"
             android:src="@drawable/ic_book"
-            app:tint="#031635" />
+            app:tint="#031635"
+            android:contentDescription="@string/app_name" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -34,7 +35,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="48dp"
-            android:text="Welcome Back"
+            android:text="@string/welcome_back_title"
             android:textSize="36sp"
             android:textStyle="bold"
             android:textColor="#031635"
@@ -44,7 +45,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Enter your credentials to access your library account."
+            android:text="@string/login_subtitle"
             android:textSize="16sp"
             android:textColor="#44474E"
             android:layout_gravity="start" />
@@ -53,15 +54,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:hint="Email Address"
-            app:startIconDrawable="@drawable/ic_mail"
+            android:hint="@string/username"
+            app:startIconDrawable="@drawable/ic_person"
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etEmail"
+                android:id="@+id/etUsername"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textEmailAddress" />
+                android:inputType="text" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -69,7 +70,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:hint="Password"
+            android:hint="@string/password"
             app:startIconDrawable="@drawable/ic_lock"
             app:endIconMode="password_toggle"
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
@@ -87,7 +88,7 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="32dp"
-            android:text="Login"
+            android:text="@string/login"
             android:textSize="14sp"
             android:textStyle="bold"
             android:letterSpacing="0.1"
@@ -98,7 +99,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="OR"
+            android:text="@string/or"
             android:textColor="#75777F" />
 
         <com.google.android.material.button.MaterialButton
@@ -107,7 +108,7 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="24dp"
-            android:text="Create an account"
+            android:text="@string/create_account"
             android:textSize="14sp"
             android:textStyle="bold"
             android:letterSpacing="0.1"
@@ -120,7 +121,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
             android:layout_marginBottom="24dp"
-            android:text="By logging in, you agree to Smart Library's Terms of Service and Privacy Policy."
+            android:text="@string/login_footer"
             android:textSize="12sp"
             android:textColor="#44474E"
             android:gravity="center" />

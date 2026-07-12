@@ -93,18 +93,9 @@ class InventoryActivity : AppCompatActivity() {
                             Intent(this@InventoryActivity, ActivityActivity::class.java).apply {
                                 putExtra("USER_NAME", userName)
                                 putExtra("USER_ROLE", userRole)
-                            }
+                            },
                         )
                         finish()
-                        true
-                    }
-                    R.id.nav_profile -> {
-                        startActivity(
-                            Intent(this@InventoryActivity, ProfileActivity::class.java).apply {
-                                putExtra("USER_NAME", userName)
-                                putExtra("USER_ROLE", userRole)
-                            }
-                        )
                         true
                     }
                     else -> false

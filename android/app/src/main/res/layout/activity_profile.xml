@@ -85,7 +85,8 @@
                                 android:scaleType="centerCrop"
                                 android:src="@drawable/ic_person"
                                 android:padding="24dp"
-                                app:tint="@color/m3_on_surface_variant" />
+                                app:tint="@color/m3_on_surface_variant"
+                                android:contentDescription="@string/change_photo" />
 
                         </com.google.android.material.card.MaterialCardView>
 
@@ -96,7 +97,8 @@
                             app:fabSize="mini"
                             app:srcCompat="@drawable/ic_edit"
                             app:tint="@color/white"
-                            app:backgroundTint="@color/primary_blue" />
+                            app:backgroundTint="@color/primary_blue"
+                            android:contentDescription="@string/change_photo" />
 
                     </FrameLayout>
 
@@ -251,14 +253,5 @@
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottom_navigation"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:background="@color/white"
-        app:labelVisibilityMode="labeled"
-        app:menu="@menu/bottom_nav_menu" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

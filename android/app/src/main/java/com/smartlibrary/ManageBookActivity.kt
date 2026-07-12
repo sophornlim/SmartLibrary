@@ -43,10 +43,10 @@ class ManageBookActivity : AppCompatActivity() {
 
         if (bookId != null) {
             toolbar.title = "Edit Book"
-            btnSave.text = "Update Book"
+            btnSave.setText(R.string.update_book)
             lifecycleScope.launch {
                 db.bookDao().getBookById(bookId).collectLatest { book ->
-                    book?.let {
+                    book.let {
                         etTitle.setText(it.title)
                         etAuthor.setText(it.author)
                         etIsbn.setText(it.isbn)
@@ -59,7 +59,7 @@ class ManageBookActivity : AppCompatActivity() {
                                 "5" -> "Arts"
                                 else -> "Fiction"
                             },
-                            false
+                            false,
                         )
                     }
                 }

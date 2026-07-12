@@ -3,7 +3,6 @@ package com.smartlibrary
 import android.content.Intent
 import android.os.Bundle
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -77,13 +76,6 @@ class DashboardActivity : AppCompatActivity() {
                             }
                         )
                         finish()
-                        true
-                    }
-                    R.id.nav_profile -> {
-                        startActivity(Intent(this@DashboardActivity, ProfileActivity::class.java).apply {
-                            putExtra("USER_NAME", userName)
-                            putExtra("USER_ROLE", userRole)
-                        })
                         true
                     }
                     else -> false

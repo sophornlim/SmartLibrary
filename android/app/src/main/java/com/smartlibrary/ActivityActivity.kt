@@ -16,6 +16,19 @@ class ActivityActivity : AppCompatActivity() {
 
         val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
         toolbar.setNavigationOnClickListener { finish() }
+        toolbar.inflateMenu(R.menu.catalog_menu)
+        toolbar.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                R.id.action_profile -> {
+                    val intent = Intent(this, ProfileActivity::class.java)
+                    intent.putExtra("USER_NAME", userName)
+                    intent.putExtra("USER_ROLE", userRole)
+                    startActivity(intent)
+                    true
+                }
+                else -> false
+            }
+        }
 
         findViewById<BottomNavigationView>(R.id.bottom_navigation).apply {
             selectedItemId = R.id.nav_activity
@@ -24,10 +37,12 @@ class ActivityActivity : AppCompatActivity() {
                 
                 when(item.itemId) {
                     R.id.nav_dashboard -> {
-                        startActivity(Intent(this@ActivityActivity, DashboardActivity::class.java).apply {
-                            putExtra("USER_NAME", userName)
-                            putExtra("USER_ROLE", userRole)
-                        })
+                        startActivity(
+                            Intent(this@ActivityActivity, DashboardActivity::class.java).apply {
+                                putExtra("USER_NAME", userName)
+                                putExtra("USER_ROLE", userRole)
+                            },
+                        )
                         finish()
                         true
                     }
@@ -48,13 +63,6 @@ class ActivityActivity : AppCompatActivity() {
                         true
                     }
                     R.id.nav_activity -> true
-                    R.id.nav_profile -> {
-                        startActivity(Intent(this@ActivityActivity, ProfileActivity::class.java).apply {
-                            putExtra("USER_NAME", userName)
-                            putExtra("USER_ROLE", userRole)
-                        })
-                        true
-                    }
                     else -> false
                 }
             }

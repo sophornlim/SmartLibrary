@@ -24,13 +24,13 @@ class LoginActivity : AppCompatActivity() {
             }
         }
 
-        val etEmail = findViewById<TextInputEditText>(R.id.etEmail)
+        val etUsername = findViewById<TextInputEditText>(R.id.etUsername)
         val etPassword = findViewById<TextInputEditText>(R.id.etPassword)
         val btnLogin = findViewById<MaterialButton>(R.id.btnLogin)
         val btnCreateAccount = findViewById<MaterialButton>(R.id.btnCreateAccount)
 
         btnLogin.setOnClickListener {
-            val identifier = etEmail.text.toString()
+            val identifier = etUsername.text.toString()
             val password = etPassword.text.toString()
 
             lifecycleScope.launch {
