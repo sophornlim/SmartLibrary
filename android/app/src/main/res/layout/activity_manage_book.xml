@@ -37,7 +37,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Add New Book"
+                android:text="@string/add_new_book_title"
                 android:textSize="28sp"
                 android:textStyle="bold"
                 android:textColor="#031635" />
@@ -46,11 +46,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Enter the book details to expand the catalog collection."
+                android:text="@string/manage_book_subtitle"
                 android:textSize="16sp"
                 android:textColor="#44474E" />
 
-            <!-- Book Cover Placeholder -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardBookCover"
                 android:layout_width="160dp"
@@ -61,24 +60,17 @@
                 app:cardCornerRadius="12dp"
                 app:strokeColor="#C5C6CF"
                 app:strokeWidth="1dp">
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical">
-                    <ImageView
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:src="@drawable/ic_add"
-                        app:tint="#44474E" />
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="Upload Cover"
-                        android:textSize="12sp"
-                        android:textColor="#44474E" />
-                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="@string/upload_cover"
+                    android:textSize="12sp"
+                    android:textColor="#44474E"
+                    app:drawableTopCompat="@drawable/ic_add"
+                    app:drawableTint="#44474E" />
+
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Input Fields -->
@@ -86,7 +78,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="32dp"
-                android:hint="Book Title"
+                android:hint="@string/book_title"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etBookTitle"
@@ -98,7 +90,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:hint="Primary Author"
+                android:hint="@string/primary_author"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etAuthor"
@@ -110,7 +102,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:hint="ISBN-13"
+                android:hint="@string/isbn_13"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etIsbn"
@@ -122,20 +114,31 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:hint="Category"
+                android:hint="@string/category"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
                 <AutoCompleteTextView
                     android:id="@+id/autoCategory"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="none" />
+                    android:inputType="none"
+                    android:hint="@string/category" />
             </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddCategory"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:text="@string/add_category"
+                app:icon="@drawable/ic_add"
+                app:iconSize="16dp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:hint="Synopsis / Abstract"
+                android:hint="@string/synopsis_hint"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etSynopsis"
@@ -151,7 +154,7 @@
                 android:layout_height="56dp"
                 android:layout_marginTop="32dp"
                 android:layout_marginBottom="48dp"
-                android:text="Save Book Record"
+                android:text="@string/save_book_record"
                 android:textStyle="bold"
                 app:cornerRadius="28dp"
                 android:backgroundTint="#031635"

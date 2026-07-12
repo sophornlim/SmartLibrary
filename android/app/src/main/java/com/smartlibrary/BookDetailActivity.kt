@@ -4,10 +4,12 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import coil.load
 import com.google.android.material.appbar.MaterialToolbar
 import com.smartlibrary.data.LibraryDatabase
 import kotlinx.coroutines.flow.collectLatest
@@ -44,6 +46,7 @@ class BookDetailActivity : AppCompatActivity() {
         val tvSynopsis = findViewById<TextView>(R.id.tvSynopsis)
         val tvStatus = findViewById<TextView>(R.id.tvStatus)
         val tvIsbn = findViewById<TextView>(R.id.tvIsbn)
+        val ivCover = findViewById<ImageView>(R.id.ivDetailCover)
         val btnDelete = findViewById<Button>(R.id.btnDelete)
         val btnEdit = findViewById<Button>(R.id.btnEdit)
         val btnBorrow = findViewById<Button>(R.id.btnBorrow)
@@ -57,20 +60,26 @@ class BookDetailActivity : AppCompatActivity() {
                 tvTitle.text = book.title
                 tvAuthor.text = getString(R.string.by_author, book.author)
                 tvSynopsis.text = book.synopsis ?: "No synopsis available."
-                
+
+                ivCover.load(book.coverUrl ?: R.drawable.ic_book) {
+                    crossfade(enable = true)
+                    placeholder(R.drawable.bg_surface_container_low)
+                    error(R.drawable.ic_book)
+                }
+
                 val availableStock = book.totalStock - book.borrowedCount
                 val isAvailable = availableStock > 0
-                
+
                 tvStatus.text = if (isAvailable) "Available ($availableStock left)" else "Out of Stock"
                 tvIsbn.text = book.isbn ?: "N/A"
-                
+
                 btnBorrow.isEnabled = isAvailable || (book.borrowedCount > 0)
-                btnBorrow.text = if (isAvailable) "Borrow This Book" else "Return Book"
-                
-                // If it's out of stock but the user has it? Simplified: 
+                btnBorrow.text = if (isAvailable) getString(R.string.borrow_this_book) else getString(R.string.return_book)
+
+                // If it's out of stock but the user has it? Simplified:
                 // Return button only shows if borrowedCount > 0 and we assume this user has it for prototype
-                if (book.borrowedCount > 0 && !isAvailable) {
-                    btnBorrow.text = "Return Book"
+                if ((book.borrowedCount > 0) && !isAvailable) {
+                    btnBorrow.setText(R.string.return_book)
                     btnBorrow.isEnabled = true
                 }
 

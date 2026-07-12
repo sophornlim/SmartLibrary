@@ -2,11 +2,12 @@ package com.smartlibrary
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
+import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -34,6 +35,22 @@ class InventoryActivity : AppCompatActivity() {
 
         val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
         toolbar.setNavigationOnClickListener { finish() }
+
+        val profileItem = toolbar.menu.findItem(R.id.action_profile)
+        val actionView = profileItem.actionView
+        val ivAvatar = actionView?.findViewById<ImageView>(R.id.ivToolbarAvatar)
+        ivAvatar?.load(getString(R.string.dummy_avatar_url)) {
+            crossfade(enable = true)
+            placeholder(R.drawable.ic_person)
+        }
+
+        actionView?.setOnClickListener {
+            val profileIntent = Intent(this, ProfileActivity::class.java)
+            profileIntent.putExtra("USER_NAME", userName)
+            profileIntent.putExtra("USER_ROLE", userRole)
+            startActivity(profileIntent)
+        }
+
         toolbar.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 R.id.action_profile -> {
@@ -57,22 +74,18 @@ class InventoryActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        findViewById<com.google.android.material.button.MaterialButton>(R.id.btnAddCategory).setOnClickListener {
-            showAddCategoryDialog()
-        }
-
         findViewById<BottomNavigationView>(R.id.bottom_navigation).apply {
             selectedItemId = R.id.nav_inventory
             setOnItemSelectedListener { item ->
                 if (item.itemId == selectedItemId) return@setOnItemSelectedListener true
-                
-                when(item.itemId) {
+
+                when (item.itemId) {
                     R.id.nav_dashboard -> {
                         startActivity(
                             Intent(this@InventoryActivity, DashboardActivity::class.java).apply {
                                 putExtra("USER_NAME", userName)
                                 putExtra("USER_ROLE", userRole)
-                            }
+                            },
                         )
                         finish()
                         true
@@ -82,7 +95,7 @@ class InventoryActivity : AppCompatActivity() {
                             Intent(this@InventoryActivity, BookListActivity::class.java).apply {
                                 putExtra("USER_NAME", userName)
                                 putExtra("USER_ROLE", userRole)
-                            }
+                            },
                         )
                         finish()
                         true
@@ -109,31 +122,5 @@ class InventoryActivity : AppCompatActivity() {
                 adapter.updateBooks(books)
             }
         }
-    }
-
-    private fun showAddCategoryDialog() {
-        val input = android.widget.EditText(this)
-        input.hint = "Category Name"
-        val lp = android.widget.LinearLayout.LayoutParams(
-            android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
-            android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
-        )
-        lp.setMargins(48, 24, 48, 24)
-        input.layoutParams = lp
-        
-        val container = android.widget.FrameLayout(this)
-        container.addView(input)
-        
-        androidx.appcompat.app.AlertDialog.Builder(this)
-            .setTitle("Add New Category")
-            .setView(container)
-            .setPositiveButton("Add") { _, _ ->
-                val categoryName = input.text.toString()
-                if (categoryName.isNotBlank()) {
-                    Toast.makeText(this, "Category '$categoryName' added successfully!", Toast.LENGTH_SHORT).show()
-                }
-            }
-            .setNegativeButton("Cancel", null)
-            .show()
     }
 }

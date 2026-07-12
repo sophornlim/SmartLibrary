@@ -17,7 +17,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:title="Catalog"
+            app:title="@string/nav_catalog"
             app:titleCentered="true"
             app:navigationIcon="@drawable/ic_arrow_back"
             app:menu="@menu/catalog_menu" />
@@ -59,7 +59,8 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/ic_search"
-                            app:tint="@color/chart_blue" />
+                            app:tint="@color/chart_blue"
+                            android:contentDescription="@string/nav_catalog" />
                         <EditText
                             android:id="@+id/etSearch"
                             android:layout_width="0dp"
@@ -67,11 +68,12 @@
                             android:layout_weight="1"
                             android:layout_marginStart="12dp"
                             android:background="@null"
-                            android:hint="Search by title, author..."
+                            android:hint="@string/search_hint"
                             android:textSize="16sp"
                             android:maxLines="1"
                             android:textColor="@color/text_main"
-                            android:inputType="text" />
+                            android:inputType="text"
+                            android:autofillHints="name" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -85,7 +87,8 @@
                     app:icon="@drawable/ic_scan"
                     app:iconGravity="textStart"
                     app:iconPadding="0dp"
-                    app:cornerRadius="28dp" />
+                    app:cornerRadius="28dp"
+                    android:contentDescription="@string/actions" />
             </LinearLayout>
 
             <!-- Filter Chips -->
@@ -105,38 +108,38 @@
                         style="@style/Widget.Material3.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="All Books"
+                        android:text="@string/all_books"
                         android:checked="true" />
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipScience"
                         style="@style/Widget.Material3.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Science" />
+                        android:text="@string/science" />
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipHistory"
                         style="@style/Widget.Material3.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="History" />
+                        android:text="@string/history_cat" />
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipFiction"
                         style="@style/Widget.Material3.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Fiction" />
+                        android:text="@string/fiction" />
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipTech"
                         style="@style/Widget.Material3.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Technology" />
+                        android:text="@string/technology" />
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipArts"
                         style="@style/Widget.Material3.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Arts" />
+                        android:text="@string/arts" />
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>
 

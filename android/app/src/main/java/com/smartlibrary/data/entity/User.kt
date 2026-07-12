@@ -10,5 +10,5 @@ data class User(
     val email: String,
     val fullName: String,
     val password: String,
-    val role: String // "admin", "superuser", or "user"
+    val role: String, // "admin", "superuser", or "user"
 )

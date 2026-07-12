@@ -7,5 +7,5 @@ import androidx.room.PrimaryKey
 data class Category(
     @PrimaryKey val id: String,
     val name: String,
-    val icon: String?
+    val icon: String?,
 )

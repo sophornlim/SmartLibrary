@@ -6,10 +6,12 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import android.widget.EditText
+import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
@@ -41,6 +43,22 @@ class BookListActivity : AppCompatActivity() {
         toolbar.setNavigationOnClickListener {
             finish()
         }
+
+        val profileItem = toolbar.menu.findItem(R.id.action_profile)
+        val actionView = profileItem.actionView
+        val ivAvatar = actionView?.findViewById<ImageView>(R.id.ivToolbarAvatar)
+        ivAvatar?.load(getString(R.string.dummy_avatar_url)) {
+            crossfade(enable = true)
+            placeholder(R.drawable.ic_person)
+        }
+
+        actionView?.setOnClickListener {
+            val intent = Intent(this, ProfileActivity::class.java)
+            intent.putExtra("USER_NAME", userName)
+            intent.putExtra("USER_ROLE", userRole)
+            startActivity(intent)
+        }
+
         toolbar.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 R.id.action_profile -> {
@@ -72,14 +90,14 @@ class BookListActivity : AppCompatActivity() {
             bottomNav.selectedItemId = R.id.nav_catalog
             bottomNav.setOnItemSelectedListener { item ->
                 if (item.itemId == bottomNav.selectedItemId) return@setOnItemSelectedListener true
-                
-                when(item.itemId) {
+
+                when (item.itemId) {
                     R.id.nav_dashboard -> {
                         startActivity(
                             Intent(this, DashboardActivity::class.java).apply {
                                 putExtra("USER_ROLE", userRole)
                                 putExtra("USER_NAME", userName)
-                            }
+                            },
                         )
                         finish()
                         true
@@ -90,7 +108,7 @@ class BookListActivity : AppCompatActivity() {
                             Intent(this, InventoryActivity::class.java).apply {
                                 putExtra("USER_ROLE", userRole)
                                 putExtra("USER_NAME", userName)
-                            }
+                            },
                         )
                         finish()
                         true
@@ -108,21 +126,22 @@ class BookListActivity : AppCompatActivity() {
                     else -> false
                 }
             }
-        }
-        else {
+        } else {
             // Normal user: hide bottom nav because they only have one screen (Catalog)
             bottomNav.visibility = View.GONE
         }
 
         val etSearch = findViewById<EditText>(R.id.etSearch)
-        etSearch.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                currentQuery = s.toString()
-                performSearch()
-            }
-            override fun afterTextChanged(s: Editable?) {}
-        })
+        etSearch.addTextChangedListener(
+            object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    currentQuery = s.toString()
+                    performSearch()
+                }
+                override fun afterTextChanged(s: Editable?) {}
+            },
+        )
 
         val chipGroup = findViewById<ChipGroup>(R.id.chipGroup)
         chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
@@ -188,9 +207,11 @@ class BookListActivity : AppCompatActivity() {
 
     private suspend fun seedDatabase(db: LibraryDatabase) {
         val dummyBooks = listOf(
-            Book("1", "The Great Gatsby", "F. Scott Fitzgerald", "978-0743273565", "1", "1", 10, 2, null, "A story of wealth and love."),
-            Book("2", "1984", "George Orwell", "978-0451524935", "2", "1", 5, 0, null, "Dystopian future."),
-            Book("3", "To Kill a Mockingbird", "Harper Lee", "978-0061120084", "1", "1", 8, 3, null, "Justice in the South.")
+            Book("1", "The Great Gatsby", "F. Scott Fitzgerald", "978-0743273565", "1", "1", 10, 2, getString(R.string.cover_gatsby), "A story of wealth and love."),
+            Book("2", "1984", "George Orwell", "978-0451524935", "2", "1", 5, 0, getString(R.string.cover_1984), "Dystopian future."),
+            Book("3", "To Kill a Mockingbird", "Harper Lee", "978-0061120084", "1", "1", 8, 3, getString(R.string.cover_mockingbird), "Justice in the South."),
+            Book("4", "The Silent Patient", "Alex Michaelides", "978-1250301697", "1", "1", 12, 5, getString(R.string.cover_silent_patient), "A psychological thriller."),
+            Book("5", "Project Hail Mary", "Andy Weir", "978-0593135204", "4", "1", 15, 2, getString(R.string.cover_project_hail_mary), "Science fiction survival."),
         )
         db.bookDao().insertBooks(dummyBooks)
     }

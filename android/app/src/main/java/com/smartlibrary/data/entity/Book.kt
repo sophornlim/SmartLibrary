@@ -14,5 +14,5 @@ data class Book(
     val totalStock: Int = 1,
     val borrowedCount: Int = 0,
     val coverUrl: String?,
-    val synopsis: String?
+    val synopsis: String?,
 )

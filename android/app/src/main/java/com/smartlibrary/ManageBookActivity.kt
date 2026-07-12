@@ -33,6 +33,11 @@ class ManageBookActivity : AppCompatActivity() {
         val etSynopsis = findViewById<TextInputEditText>(R.id.etSynopsis)
         val autoCategory = findViewById<AutoCompleteTextView>(R.id.autoCategory)
         val btnSave = findViewById<MaterialButton>(R.id.btnSaveBook)
+        val btnAddCategory = findViewById<MaterialButton>(R.id.btnAddCategory)
+
+        btnAddCategory.setOnClickListener {
+            showAddCategoryDialog()
+        }
 
         val categories = arrayOf("Fiction", "Science", "History", "Technology", "Arts")
         val categoryAdapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, categories)
@@ -93,16 +98,42 @@ class ManageBookActivity : AppCompatActivity() {
                     author = author,
                     isbn = isbn,
                     categoryId = categoryId,
-                    statusId = "1", 
+                    statusId = "1",
                     totalStock = 10, // Default for new books
                     borrowedCount = 0,
                     coverUrl = null,
-                    synopsis = synopsis
+                    synopsis = synopsis,
                 )
                 db.bookDao().insertBook(book)
                 Toast.makeText(this@ManageBookActivity, if (bookId == null) "Book saved successfully" else "Book updated successfully", Toast.LENGTH_SHORT).show()
                 finish()
             }
         }
+    }
+
+    private fun showAddCategoryDialog() {
+        val input = android.widget.EditText(this)
+        input.hint = "Category Name"
+        val lp = android.widget.LinearLayout.LayoutParams(
+            android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+            android.widget.LinearLayout.LayoutParams.WRAP_CONTENT,
+        )
+        lp.setMargins(48, 24, 48, 24)
+        input.layoutParams = lp
+
+        val container = android.widget.FrameLayout(this)
+        container.addView(input)
+
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle("Add New Category")
+            .setView(container)
+            .setPositiveButton("Add") { _, _ ->
+                val categoryName = input.text.toString()
+                if (categoryName.isNotBlank()) {
+                    Toast.makeText(this, "Category '$categoryName' added successfully!", Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
 }

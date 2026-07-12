@@ -3,17 +3,20 @@ package com.smartlibrary.adapter
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import com.smartlibrary.R
 import com.smartlibrary.data.entity.Book
 
 class BookAdapter(
     private var books: List<Book>,
-    private val onItemClick: (Book) -> Unit
+    private val onItemClick: (Book) -> Unit,
 ) : RecyclerView.Adapter<BookAdapter.BookViewHolder>() {
 
     class BookViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val ivCover: ImageView = view.findViewById(R.id.ivBookCover)
         val tvTitle: TextView = view.findViewById(R.id.tvBookTitle)
         val tvAuthor: TextView = view.findViewById(R.id.tvAuthor)
     }
@@ -27,6 +30,13 @@ class BookAdapter(
         val book = books[position]
         holder.tvTitle.text = book.title
         holder.tvAuthor.text = book.author
+        
+        holder.ivCover.load(book.coverUrl ?: R.drawable.ic_book) {
+            crossfade(enable = true)
+            placeholder(R.drawable.bg_surface_container_low)
+            error(R.drawable.ic_book)
+        }
+
         holder.itemView.setOnClickListener { onItemClick(book) }
     }
 
@@ -34,6 +44,6 @@ class BookAdapter(
 
     fun updateBooks(newBooks: List<Book>) {
         books = newBooks
-        notifyDataSetChanged()
+        notifyItemRangeChanged(0, newBooks.size)
     }
 }

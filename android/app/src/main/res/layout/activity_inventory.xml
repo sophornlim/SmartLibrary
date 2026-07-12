@@ -37,7 +37,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Stock Management"
+                android:text="@string/stock_management"
                 android:textSize="24sp"
                 android:textStyle="bold"
                 android:textColor="@color/text_main" />
@@ -50,16 +50,6 @@
                 android:clipToPadding="false"
                 android:paddingBottom="100dp"
                 tools:listitem="@layout/item_inventory" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnAddCategory"
-                style="@style/Widget.Material3.Button.TonalButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/add_category"
-                app:icon="@drawable/ic_dashboard"
-                app:cornerRadius="12dp" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
@@ -74,7 +64,8 @@
         app:srcCompat="@drawable/ic_add"
         app:backgroundTint="@color/primary_blue"
         app:tint="@color/white"
-        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.MediumComponent" />
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.MediumComponent"
+        android:contentDescription="@string/add_new_book" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_navigation"

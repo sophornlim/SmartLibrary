@@ -26,7 +26,7 @@ abstract class LibraryDatabase : RoomDatabase() {
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
                     LibraryDatabase::class.java,
-                    "library_database"
+                    "library_database",
                 )
                 .fallbackToDestructiveMigration()
                 .build()

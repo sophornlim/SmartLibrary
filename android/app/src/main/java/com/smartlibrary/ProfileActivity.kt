@@ -2,8 +2,10 @@ package com.smartlibrary
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import coil.load
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
@@ -21,6 +23,12 @@ class ProfileActivity : AppCompatActivity() {
         val etUsername = findViewById<TextInputEditText>(R.id.etUsername)
         val etPassword = findViewById<TextInputEditText>(R.id.etPassword)
         val btnUpdate = findViewById<MaterialButton>(R.id.btnUpdateProfile)
+        val ivProfile = findViewById<ImageView>(R.id.ivProfilePicture)
+
+        ivProfile.load(getString(R.string.profile_avatar_url)) {
+            crossfade(enable = true)
+            placeholder(R.drawable.ic_person)
+        }
 
         etUsername.setText(userName)
         etPassword.setText(R.string.placeholder_password)

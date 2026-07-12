@@ -94,11 +94,12 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="bottom|end"
+                            android:contentDescription="@string/change_photo"
+                            app:backgroundTint="@color/primary_blue"
                             app:fabSize="mini"
                             app:srcCompat="@drawable/ic_edit"
                             app:tint="@color/white"
-                            app:backgroundTint="@color/primary_blue"
-                            android:contentDescription="@string/change_photo" />
+                            tools:ignore="DuplicateSpeakableTextCheck" />
 
                     </FrameLayout>
 
@@ -141,7 +142,8 @@
                             android:id="@+id/etUsername"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:inputType="text" />
+                            android:inputType="text"
+                            tools:ignore="VisualLintTextFieldSize" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -238,7 +240,8 @@
                 android:layout_marginTop="16dp"
                 android:text="@string/add_user"
                 app:icon="@drawable/ic_person"
-                app:cornerRadius="12dp" />
+                app:cornerRadius="12dp"
+                tools:ignore="VisualLintButtonSize" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLogout"
