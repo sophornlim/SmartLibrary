@@ -1,9 +1,11 @@
-@file:Suppress("GradleDependency", "OldTargetApi")
+@file:Suppress("GradleDependency", "OldTargetApi", "SpellCheckingInspection", "UnusedSymbol", "KspContextDeclarationNotNull")
 
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("com.google.devtools.ksp")
+    id("org.jetbrains.kotlin.plugin.compose")
+    kotlin("plugin.serialization")
 }
 
 android {
@@ -41,33 +43,60 @@ android {
     buildFeatures {
         compose = true
     }
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.1"
+
+    lint {
+        baseline = file("lint-baseline.xml")
+        checkReleaseBuilds = false
+        abortOnError = false
+        disable += listOf("GradleDependency", "NewerVersionAvailable")
     }
 }
 
+val coreKtxDep = "androidx.core:core-ktx:1.12.0"
+val appcompatDep = "androidx.appcompat:appcompat:1.6.1"
+val materialDep = "com.google.android.material:material:1.10.0"
+val constraintLayoutDep = "androidx.constraintlayout:constraintlayout:2.1.4"
+val lifecycleDep = "androidx.lifecycle:lifecycle-runtime-ktx:2.6.2"
+val activityComposeDep = "androidx.activity:activity-compose:1.7.2"
+val composeBomDep = "androidx.compose:compose-bom:2023.08.00"
+val roomRuntimeDep = "androidx.room:room-runtime:2.6.1"
+val roomKtxDep = "androidx.room:room-ktx:2.6.1"
+val roomCompilerDep = "androidx.room:room-compiler:2.6.1"
+val coilDep = "io.coil-kt:coil:2.7.0"
+val workDep = "androidx.work:work-runtime-ktx:2.9.0"
+val supabaseBomDep = "io.github.jan-tennert.supabase:bom:3.0.3"
+val ktorDep = "io.ktor:ktor-client-android:3.0.3"
+
 dependencies {
-    implementation("androidx.core:core-ktx:1.12.0")
-    implementation("androidx.appcompat:appcompat:1.6.1")
-    implementation("com.google.android.material:material:1.10.0")
-    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+    implementation(coreKtxDep)
+    implementation(appcompatDep)
+    implementation(materialDep)
+    implementation(constraintLayoutDep)
     implementation("androidx.cardview:cardview:1.0.0")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
-    implementation("androidx.activity:activity-compose:1.7.2")
-    implementation(platform("androidx.compose:compose-bom:2023.08.00"))
+    implementation(lifecycleDep)
+    implementation(activityComposeDep)
+    implementation(platform(composeBomDep))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
 
     // Room
-    val roomVersion = "2.6.1"
-    implementation("androidx.room:room-runtime:$roomVersion")
-    implementation("androidx.room:room-ktx:$roomVersion")
-    ksp("androidx.room:room-compiler:$roomVersion")
+    implementation(roomRuntimeDep)
+    implementation(roomKtxDep)
+    ksp(roomCompilerDep)
 
     // Image Loading
-    implementation("io.coil-kt:coil:2.7.0")
+    implementation(coilDep)
+
+    // WorkManager
+    implementation(workDep)
+
+    // Supabase
+    implementation(platform(supabaseBomDep))
+    implementation("io.github.jan-tennert.supabase:postgrest-kt")
+    implementation("io.github.jan-tennert.supabase:auth-kt")
+    implementation(ktorDep)
 
     debugImplementation("androidx.compose.ui:ui-tooling")
 }

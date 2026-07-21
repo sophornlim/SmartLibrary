@@ -8,16 +8,18 @@ import androidx.appcompat.app.AppCompatActivity
 import coil.load
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.smartlibrary.util.SessionManager
 
 class DashboardActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val userRole = intent.getStringExtra("USER_ROLE") ?: "user"
-        val userName = intent.getStringExtra("USER_NAME") ?: "User"
+        val sessionManager = SessionManager(this)
+        val userRole = sessionManager.getUserRole() ?: "user"
+        val userName = sessionManager.getUserName() ?: "User"
 
         // If normal user accidentally reaches here, redirect to Catalog
-        if (userRole != "admin") {
+        if (!userRole.equals("admin", ignoreCase = true) && !userRole.equals("superadmin", ignoreCase = true)) {
             val intent = Intent(this, BookListActivity::class.java)
             intent.putExtra("USER_NAME", userName)
             intent.putExtra("USER_ROLE", userRole)
@@ -62,7 +64,22 @@ class DashboardActivity : AppCompatActivity() {
             startActivity(profileIntent)
         }
 
+        // Add Reports Button Action (assuming it's in the layout now or we just navigate via menu/another button)
+        // I will add a click listener to a new button in the layout shortly
+        findViewById<com.google.android.material.button.MaterialButton>(R.id.btnReports).setOnClickListener {
+            startActivity(Intent(this, ReportActivity::class.java))
+        }
+
         findViewById<BottomNavigationView>(R.id.bottom_navigation).apply {
+            val isAdmin = userRole.equals("admin", ignoreCase = true) || userRole.equals("superadmin", ignoreCase = true)
+            
+            menu.clear()
+            if (isAdmin) {
+                inflateMenu(R.menu.bottom_nav_menu)
+            } else {
+                inflateMenu(R.menu.bottom_nav_user_menu)
+            }
+
             selectedItemId = R.id.nav_dashboard
             setOnItemSelectedListener { item ->
                 if (item.itemId == selectedItemId) return@setOnItemSelectedListener true
@@ -70,32 +87,27 @@ class DashboardActivity : AppCompatActivity() {
                 when (item.itemId) {
                     R.id.nav_dashboard -> true
                     R.id.nav_catalog -> {
-                        startActivity(
-                            Intent(this@DashboardActivity, BookListActivity::class.java).apply {
-                                putExtra("USER_NAME", userName)
-                                putExtra("USER_ROLE", userRole)
-                            },
-                        )
+                        startActivity(Intent(this@DashboardActivity, BookListActivity::class.java))
                         finish()
                         true
                     }
                     R.id.nav_inventory -> {
-                        startActivity(
-                            Intent(this@DashboardActivity, InventoryActivity::class.java).apply {
-                                putExtra("USER_NAME", userName)
-                                putExtra("USER_ROLE", userRole)
-                            },
-                        )
+                        startActivity(Intent(this@DashboardActivity, InventoryActivity::class.java))
+                        finish()
+                        true
+                    }
+                    R.id.nav_reports -> {
+                        startActivity(Intent(this@DashboardActivity, ReportActivity::class.java))
                         finish()
                         true
                     }
                     R.id.nav_activity -> {
-                        startActivity(
-                            Intent(this@DashboardActivity, ActivityActivity::class.java).apply {
-                                putExtra("USER_NAME", userName)
-                                putExtra("USER_ROLE", userRole)
-                            },
-                        )
+                        startActivity(Intent(this@DashboardActivity, ActivityActivity::class.java))
+                        finish()
+                        true
+                    }
+                    R.id.nav_settings -> {
+                        startActivity(Intent(this@DashboardActivity, SettingsActivity::class.java))
                         finish()
                         true
                     }

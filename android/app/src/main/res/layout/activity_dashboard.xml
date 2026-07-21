@@ -217,6 +217,18 @@
                 </com.google.android.material.card.MaterialCardView>
             </GridLayout>
 
+            <!-- Reports Section -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnReports"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="24dp"
+                android:text="@string/btn_view_reports"
+                android:textStyle="bold"
+                app:icon="@drawable/ic_history"
+                app:cornerRadius="16dp" />
+
             <!-- Usage Chart Placeholder -->
             <TextView
                 android:layout_width="wrap_content"

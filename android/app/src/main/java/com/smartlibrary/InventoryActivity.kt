@@ -13,20 +13,28 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.smartlibrary.adapter.InventoryAdapter
 import com.smartlibrary.data.LibraryDatabase
+import com.smartlibrary.data.repository.BookRepository
+import com.smartlibrary.util.SessionManager
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 class InventoryActivity : AppCompatActivity() {
 
     private lateinit var adapter: InventoryAdapter
+    private lateinit var sessionManager: SessionManager
+    private lateinit var bookRepository: BookRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val userName = intent.getStringExtra("USER_NAME") ?: "User"
-        val userRole = intent.getStringExtra("USER_ROLE") ?: "user"
+        sessionManager = SessionManager(this)
+        val database = LibraryDatabase.getDatabase(this)
+        bookRepository = BookRepository(database.bookDao())
 
-        if (userRole != "admin") {
+        val userName = sessionManager.getUserName() ?: "User"
+        val userRole = sessionManager.getUserRole() ?: "user"
+
+        if (!userRole.equals("admin", ignoreCase = true) && !userRole.equals("superadmin", ignoreCase = true)) {
             finish()
             return
         }
@@ -75,39 +83,43 @@ class InventoryActivity : AppCompatActivity() {
         }
 
         findViewById<BottomNavigationView>(R.id.bottom_navigation).apply {
+            val isAdmin = userRole.equals("admin", ignoreCase = true) || userRole.equals("superadmin", ignoreCase = true)
+            
+            menu.clear()
+            if (isAdmin) {
+                inflateMenu(R.menu.bottom_nav_menu)
+            } else {
+                inflateMenu(R.menu.bottom_nav_user_menu)
+            }
+
             selectedItemId = R.id.nav_inventory
             setOnItemSelectedListener { item ->
                 if (item.itemId == selectedItemId) return@setOnItemSelectedListener true
 
                 when (item.itemId) {
                     R.id.nav_dashboard -> {
-                        startActivity(
-                            Intent(this@InventoryActivity, DashboardActivity::class.java).apply {
-                                putExtra("USER_NAME", userName)
-                                putExtra("USER_ROLE", userRole)
-                            },
-                        )
+                        startActivity(Intent(this@InventoryActivity, DashboardActivity::class.java))
                         finish()
                         true
                     }
                     R.id.nav_catalog -> {
-                        startActivity(
-                            Intent(this@InventoryActivity, BookListActivity::class.java).apply {
-                                putExtra("USER_NAME", userName)
-                                putExtra("USER_ROLE", userRole)
-                            },
-                        )
+                        startActivity(Intent(this@InventoryActivity, BookListActivity::class.java))
                         finish()
                         true
                     }
                     R.id.nav_inventory -> true
+                    R.id.nav_reports -> {
+                        startActivity(Intent(this@InventoryActivity, ReportActivity::class.java))
+                        finish()
+                        true
+                    }
                     R.id.nav_activity -> {
-                        startActivity(
-                            Intent(this@InventoryActivity, ActivityActivity::class.java).apply {
-                                putExtra("USER_NAME", userName)
-                                putExtra("USER_ROLE", userRole)
-                            },
-                        )
+                        startActivity(Intent(this@InventoryActivity, ActivityActivity::class.java))
+                        finish()
+                        true
+                    }
+                    R.id.nav_settings -> {
+                        startActivity(Intent(this@InventoryActivity, SettingsActivity::class.java))
                         finish()
                         true
                     }
@@ -116,11 +128,14 @@ class InventoryActivity : AppCompatActivity() {
             }
         }
 
-        val db = LibraryDatabase.getDatabase(this)
         lifecycleScope.launch {
-            db.bookDao().getAllBooks().collectLatest { books ->
+            bookRepository.getAllBooks().collectLatest { books ->
                 adapter.updateBooks(books)
             }
+        }
+        
+        lifecycleScope.launch {
+            bookRepository.refreshBooks()
         }
     }
 }

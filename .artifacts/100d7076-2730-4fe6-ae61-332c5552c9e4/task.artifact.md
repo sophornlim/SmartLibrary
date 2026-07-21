@@ -1,0 +1,23 @@
+- [x] Setup Infrastructure
+    - [x] Add WorkManager dependency
+    - [x] Create `SyncStatus` enum
+    - [x] Update `Book` and `Category` entities
+    - [x] Create `BorrowEntity`
+- [x] Database & DAOs
+    - [x] Update `BookDao`
+    - [x] Create `BorrowDao`
+    - [x] Update `LibraryDatabase`
+- [x] Repositories & Sync
+    - [x] Create `BookRepository`
+    - [x] Create `BorrowRepository`
+    - [x] Implement `SyncWorker`
+    - [x] Implement `NetworkMonitor`
+- [/] UI Refactoring
+    - [ ] Update `BookListActivity` to use Repository
+    - [ ] Update `BookDetailActivity` to use Repository
+- [x] UI Refactoring
+    - [x] Update `BookListActivity` to use Repository
+    - [x] Update `BookDetailActivity` to use Repository
+- [x] Verification
+    - [x] Build project
+    - [ ] Manual test offline behavior

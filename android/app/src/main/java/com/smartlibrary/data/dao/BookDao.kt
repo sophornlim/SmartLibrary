@@ -16,13 +16,10 @@ interface BookDao {
     fun searchBooks(query: String): Flow<List<Book>>
 
     @Query("SELECT * FROM books WHERE categoryId = :categoryId")
-    fun getBooksByCategory(categoryId: String): Flow<List<Book>>
-
-    @Query("SELECT * FROM books WHERE (title LIKE '%' || :query || '%' OR author LIKE '%' || :query || '%') AND categoryId = :categoryId")
-    fun searchBooksByCategory(query: String, categoryId: String): Flow<List<Book>>
+    fun getBooksByCategory(categoryId: Long): Flow<List<Book>>
 
     @Query("SELECT * FROM books WHERE id = :id")
-    fun getBookById(id: String): Flow<Book>
+    fun getBookById(id: Long): Flow<Book?>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertBook(book: Book)
@@ -31,11 +28,11 @@ interface BookDao {
     suspend fun insertBooks(books: List<Book>)
 
     @Query("DELETE FROM books WHERE id = :id")
-    suspend fun deleteBookById(id: String)
+    suspend fun deleteBookById(id: Long)
 
     @Query("DELETE FROM books")
     suspend fun deleteAllBooks()
 
-    @Query("UPDATE books SET statusId = :statusId, borrowedCount = :borrowedCount WHERE id = :id")
-    suspend fun updateBookStatus(id: String, statusId: String, borrowedCount: Int)
+    @Query("SELECT * FROM books WHERE syncStatus != 'SYNCED'")
+    suspend fun getUnsyncedBooks(): List<Book>
 }

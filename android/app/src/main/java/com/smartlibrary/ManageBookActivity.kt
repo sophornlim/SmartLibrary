@@ -9,16 +9,17 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
-import com.smartlibrary.data.LibraryDatabase
+import com.smartlibrary.data.api.SupabaseClient
 import com.smartlibrary.data.entity.Book
-import kotlinx.coroutines.flow.collectLatest
+import io.github.jan.supabase.postgrest.postgrest
 import kotlinx.coroutines.launch
-import java.util.UUID
 
 class ManageBookActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_manage_book)
+
+        val supabase = SupabaseClient.client
 
         val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
@@ -43,30 +44,30 @@ class ManageBookActivity : AppCompatActivity() {
         val categoryAdapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, categories)
         autoCategory.setAdapter(categoryAdapter)
 
-        val db = LibraryDatabase.getDatabase(this)
         val bookId = intent.getStringExtra("BOOK_ID")
 
         if (bookId != null) {
             toolbar.title = "Edit Book"
             btnSave.setText(R.string.update_book)
             lifecycleScope.launch {
-                db.bookDao().getBookById(bookId).collectLatest { book ->
-                    book.let {
+                try {
+                    val book = supabase.postgrest.from("books")
+                        .select {
+                            filter {
+                                eq("id", bookId)
+                            }
+                        }.decodeSingleOrNull<Book>()
+                    
+                    book?.let {
                         etTitle.setText(it.title)
                         etAuthor.setText(it.author)
-                        etIsbn.setText(it.isbn)
+                        etIsbn.setText(it.bookCode)
                         etSynopsis.setText(it.synopsis)
-                        autoCategory.setText(
-                            when (it.categoryId) {
-                                "2" -> "Science"
-                                "3" -> "History"
-                                "4" -> "Technology"
-                                "5" -> "Arts"
-                                else -> "Fiction"
-                            },
-                            false,
-                        )
+                        // Note: Category join would be more complex, 
+                        // for now we just load the book details.
                     }
+                } catch (e: Exception) {
+                    Toast.makeText(this@ManageBookActivity, "Error loading book: ${e.message}", Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -84,29 +85,41 @@ class ManageBookActivity : AppCompatActivity() {
             }
 
             val categoryId = when (categoryStr) {
-                "Science" -> "2"
-                "History" -> "3"
-                "Technology" -> "4"
-                "Arts" -> "5"
-                else -> "1" // Fiction
+                "Science" -> 2L
+                "History" -> 3L
+                "Technology" -> 4L
+                "Arts" -> 5L
+                else -> 1L // Fiction
             }
 
             lifecycleScope.launch {
-                val book = Book(
-                    id = bookId ?: UUID.randomUUID().toString(),
-                    title = title,
-                    author = author,
-                    isbn = isbn,
-                    categoryId = categoryId,
-                    statusId = "1",
-                    totalStock = 10, // Default for new books
-                    borrowedCount = 0,
-                    coverUrl = null,
-                    synopsis = synopsis,
-                )
-                db.bookDao().insertBook(book)
-                Toast.makeText(this@ManageBookActivity, if (bookId == null) "Book saved successfully" else "Book updated successfully", Toast.LENGTH_SHORT).show()
-                finish()
+                try {
+                    val bookData = mapOf(
+                        "title" to title,
+                        "author" to author,
+                        "book_code" to isbn,
+                        "synopsis" to synopsis,
+                        "category_id" to categoryId,
+                        "total_stock" to 10,
+                        "available_qty" to 10,
+                        "status_id" to "AVAILABLE"
+                    )
+                    
+                    if (bookId == null) {
+                        supabase.postgrest.from("books").insert(bookData)
+                    } else {
+                        supabase.postgrest.from("books").update(bookData) {
+                            filter {
+                                eq("id", bookId)
+                            }
+                        }
+                    }
+
+                    Toast.makeText(this@ManageBookActivity, if (bookId == null) "Book saved successfully" else "Book updated successfully", Toast.LENGTH_SHORT).show()
+                    finish()
+                } catch (e: Exception) {
+                    Toast.makeText(this@ManageBookActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }

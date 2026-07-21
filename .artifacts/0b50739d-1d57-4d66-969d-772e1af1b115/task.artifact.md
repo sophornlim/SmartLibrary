@@ -1,0 +1,22 @@
+# Task: Integrate SmartLibrary with Library-App Backend
+
+- [x] Project Configuration
+    - [x] Update `build.gradle.kts` with Retrofit/Gson/OkHttp dependencies
+    - [x] Update `AndroidManifest.xml` with Internet permission
+- [x] Implement Network Layer
+    - [x] Create `ApiModels.kt` (DTOs)
+    - [x] Create `LibraryApi.kt` (Retrofit Interface)
+    - [x] Create `RetrofitClient.kt` (OkHttp & Interceptor)
+    - [x] Create `SessionManager.kt` (SharedPrefs for JWT)
+- [x] Refactor Activities to use API
+    - [x] Update `LoginActivity.kt`
+    - [x] Update `BookListActivity.kt`
+    - [x] Update `BookDetailActivity.kt`
+    - [x] Update `ActivityActivity.kt` (for Borrowing history)
+    - [x] Update `RegisterActivity.kt`
+    - [x] Update `DashboardActivity.kt`
+- [ ] Clean up local data (Optional/Partial)
+    - [ ] Keep Room as a cache or remove if strictly online-only
+- [/] Verification
+    - [ ] Verify build
+    - [ ] Manual test of flows

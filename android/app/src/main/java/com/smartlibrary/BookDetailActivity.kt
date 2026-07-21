@@ -12,17 +12,33 @@ import androidx.lifecycle.lifecycleScope
 import coil.load
 import com.google.android.material.appbar.MaterialToolbar
 import com.smartlibrary.data.LibraryDatabase
+import com.smartlibrary.data.api.SupabaseClient
+import com.smartlibrary.data.repository.BorrowRepository
+import com.smartlibrary.util.SessionManager
+import io.github.jan.supabase.postgrest.postgrest
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 class BookDetailActivity : AppCompatActivity() {
+
+    private lateinit var sessionManager: SessionManager
+    private lateinit var borrowRepository: BorrowRepository
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_book_detail)
 
-        val bookId = intent.getStringExtra("BOOK_ID") ?: return
-        val userRole = intent.getStringExtra("USER_ROLE") ?: "user"
-        val userName = intent.getStringExtra("USER_NAME") ?: "User"
+        sessionManager = SessionManager(this)
+        val database = LibraryDatabase.getDatabase(this)
+        borrowRepository = BorrowRepository(this, database.borrowDao())
+
+        val bookId = intent.getStringExtra("BOOK_ID")?.toLong() ?: return
+        val userRole = sessionManager.getUserRole() ?: "user"
+        val userName = sessionManager.getUserName() ?: "User"
+        val userId = sessionManager.getUserId() ?: "1"
 
         val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
         toolbar.setNavigationOnClickListener {
@@ -54,63 +70,66 @@ class BookDetailActivity : AppCompatActivity() {
         btnDelete.visibility = if (userRole == "admin") View.VISIBLE else View.GONE
         btnEdit.visibility = if (userRole == "admin") View.VISIBLE else View.GONE
 
-        val db = LibraryDatabase.getDatabase(this)
+        // Observe book details from local DB
         lifecycleScope.launch {
-            db.bookDao().getBookById(bookId).collectLatest { book ->
-                tvTitle.text = book.title
-                tvAuthor.text = getString(R.string.by_author, book.author)
-                tvSynopsis.text = book.synopsis ?: "No synopsis available."
+            database.bookDao().getBookById(bookId).collectLatest { book ->
+                if (book != null) {
+                    tvTitle.text = book.title
+                    tvAuthor.text = getString(R.string.by_author, book.author)
+                    tvSynopsis.text = book.synopsis ?: getString(R.string.no_synopsis)
 
-                ivCover.load(book.coverUrl ?: R.drawable.ic_book) {
-                    crossfade(enable = true)
-                    placeholder(R.drawable.bg_surface_container_low)
-                    error(R.drawable.ic_book)
-                }
-
-                val availableStock = book.totalStock - book.borrowedCount
-                val isAvailable = availableStock > 0
-
-                tvStatus.text = if (isAvailable) "Available ($availableStock left)" else "Out of Stock"
-                tvIsbn.text = book.isbn ?: "N/A"
-
-                btnBorrow.isEnabled = isAvailable || (book.borrowedCount > 0)
-                btnBorrow.text = if (isAvailable) getString(R.string.borrow_this_book) else getString(R.string.return_book)
-
-                // If it's out of stock but the user has it? Simplified:
-                // Return button only shows if borrowedCount > 0 and we assume this user has it for prototype
-                if ((book.borrowedCount > 0) && !isAvailable) {
-                    btnBorrow.setText(R.string.return_book)
-                    btnBorrow.isEnabled = true
-                }
-
-                btnBorrow.setOnClickListener {
-                    lifecycleScope.launch {
-                        if (btnBorrow.text.toString().contains("Borrow")) {
-                            if (availableStock > 0) {
-                                db.bookDao().updateBookStatus(bookId, "2", book.borrowedCount + 1)
-                                Toast.makeText(this@BookDetailActivity, "Book borrowed", Toast.LENGTH_SHORT).show()
-                            }
-                        } else {
-                            db.bookDao().updateBookStatus(bookId, "1", book.borrowedCount - 1)
-                            Toast.makeText(this@BookDetailActivity, "Book returned", Toast.LENGTH_SHORT).show()
-                        }
+                    ivCover.load(book.coverUrl ?: R.drawable.ic_book) {
+                        crossfade(enable = true)
+                        placeholder(R.drawable.bg_surface_container_low)
+                        error(R.drawable.ic_book)
                     }
+
+                    val availableStock = book.availableQty
+                    val isAvailable = availableStock > 0
+
+                    tvStatus.text = if (isAvailable) getString(R.string.available_stock, availableStock) else getString(R.string.out_of_stock)
+                    tvIsbn.text = book.bookCode
+
+                    btnBorrow.isEnabled = isAvailable
+                    btnBorrow.text = if (isAvailable) getString(R.string.borrow_this_book) else getString(R.string.out_of_stock)
+                }
+            }
+        }
+
+        btnBorrow.setOnClickListener {
+            val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+            val calendar = Calendar.getInstance()
+            val borrowDate = sdf.format(calendar.time)
+            calendar.add(Calendar.DAY_OF_YEAR, 14)
+            val returnDate = sdf.format(calendar.time)
+
+            lifecycleScope.launch {
+                try {
+                    borrowRepository.borrowBook(bookId, userId, borrowDate, returnDate)
+                    Toast.makeText(this@BookDetailActivity, getString(R.string.borrow_submitted), Toast.LENGTH_SHORT).show()
+                    btnBorrow.isEnabled = false
+                    btnBorrow.text = getString(R.string.borrowed)
+                } catch (e: Exception) {
+                    Toast.makeText(this@BookDetailActivity, getString(R.string.error_format, e.message), Toast.LENGTH_SHORT).show()
                 }
             }
         }
 
         btnDelete.setOnClickListener {
             lifecycleScope.launch {
-                db.bookDao().deleteBookById(bookId)
-                Toast.makeText(this@BookDetailActivity, "Book deleted", Toast.LENGTH_SHORT).show()
-                finish()
+                try {
+                    val supabase = SupabaseClient.client
+                    supabase.postgrest.from("books").delete {
+                        filter {
+                            eq("id", bookId)
+                        }
+                    }
+                    Toast.makeText(this@BookDetailActivity, getString(R.string.book_deleted), Toast.LENGTH_SHORT).show()
+                    finish()
+                } catch (e: Exception) {
+                    Toast.makeText(this@BookDetailActivity, getString(R.string.error_format, e.message), Toast.LENGTH_SHORT).show()
+                }
             }
-        }
-
-        btnEdit.setOnClickListener {
-            val intent = Intent(this, ManageBookActivity::class.java)
-            intent.putExtra("BOOK_ID", bookId)
-            startActivity(intent)
         }
     }
 }

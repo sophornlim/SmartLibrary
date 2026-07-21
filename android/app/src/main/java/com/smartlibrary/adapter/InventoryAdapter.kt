@@ -1,5 +1,6 @@
 package com.smartlibrary.adapter
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -31,8 +32,9 @@ class InventoryAdapter(
         val book = books[position]
         holder.tvTitle.text = book.title
         holder.tvTotal.text = book.totalStock.toString()
-        holder.tvBorrowed.text = book.borrowedCount.toString()
-        holder.tvLeft.text = (book.totalStock - book.borrowedCount).toString()
+        val borrowedCount = book.totalStock - book.availableQty
+        holder.tvBorrowed.text = borrowedCount.toString()
+        holder.tvLeft.text = book.availableQty.toString()
         
         holder.ivCover.load(book.coverUrl ?: R.drawable.ic_book) {
             crossfade(enable = true)
@@ -43,8 +45,9 @@ class InventoryAdapter(
 
     override fun getItemCount() = books.size
 
+    @SuppressLint("NotifyDataSetChanged")
     fun updateBooks(newBooks: List<Book>) {
         books = newBooks
-        notifyItemRangeChanged(0, newBooks.size)
+        notifyDataSetChanged()
     }
 }

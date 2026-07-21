@@ -20,13 +20,15 @@
     <string name="nav_catalog">Catalog</string>
     <string name="nav_activity">Activity</string>
     <string name="nav_inventory">Inventory</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_settings">Settings</string>
     <string name="nav_profile">Profile</string>
     <string name="by_author">by %1$s</string>
     <string name="create_account">Create Account</string>
     <string name="profile_settings">Profile Settings</string>
     <string name="profile_subtitle">Manage your library account information and security.</string>
     <string name="change_photo">CHANGE PHOTO</string>
-    <string name="username">Username</string>
+    <string name="username">Email Address</string>
     <string name="password">Password</string>
     <string name="membership_level">Membership Level</string>
     <string name="scholarly_gold">Scholarly Gold</string>
@@ -108,4 +110,36 @@
     <string name="cover_mockingbird" tools:ignore="all">https://covers.openlibrary.org/b/id/8226191-L.jpg</string>
     <string name="cover_silent_patient" tools:ignore="all">https://covers.openlibrary.org/b/id/10574042-L.jpg</string>
     <string name="cover_project_hail_mary" tools:ignore="all">https://covers.openlibrary.org/b/id/10570535-L.jpg</string>
+    <string name="no_synopsis">No synopsis available.</string>
+    <string name="available_stock">Available (%1$d left)</string>
+    <string name="out_of_stock">Out of Stock</string>
+    <string name="borrow_submitted">Borrow request submitted (Syncing in background)</string>
+    <string name="error_format">Error: %1$s</string>
+    <string name="book_deleted">Book deleted</string>
+    <string name="pending">PENDING</string>
+    <string name="borrow_date_label">Borrow Date: %1$s</string>
+    <string name="return_date_label">Return Date: %1$s</string>
+    <string name="due_date_label">Due: %1$s</string>
+    <string name="book_cover_description">Book Cover</string>
+
+    <!-- Report Strings -->
+    <string name="label_select_period">Select Period</string>
+    <string name="hint_month">Month</string>
+    <string name="hint_year">Year</string>
+    <string name="btn_generate_stats">Generate Statistics</string>
+    <string name="label_summary">Summary</string>
+    <string name="label_total_borrows">Total Borrows</string>
+    <string name="label_active_loans">Active Loans</string>
+    <string name="btn_export_pdf">Export PDF</string>
+    <string name="btn_print_report">Print Report</string>
+
+    <!-- Settings Strings -->
+    <string name="label_appearance">Appearance</string>
+    <string name="label_dark_mode">Dark Mode</string>
+    <string name="label_about">About</string>
+    <string name="label_app_version">App Version</string>
+    <string name="value_app_version">1.0.0</string>
+
+    <!-- Dashboard Updates -->
+    <string name="btn_view_reports">View Detailed Reports</string>
 </resources>
