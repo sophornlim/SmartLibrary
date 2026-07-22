@@ -13,7 +13,7 @@ import com.smartlibrary.data.dao.UserDao
 import com.smartlibrary.data.entity.BorrowEntity
 import com.smartlibrary.data.dao.BorrowDao
 
-@Database(entities = [Book::class, Category::class, User::class, BorrowEntity::class], version = 5, exportSchema = false)
+@Database(entities = [Book::class, Category::class, User::class, BorrowEntity::class], version = 6, exportSchema = false)
 abstract class LibraryDatabase : RoomDatabase() {
     abstract fun bookDao(): BookDao
     abstract fun categoryDao(): CategoryDao

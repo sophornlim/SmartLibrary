@@ -35,23 +35,6 @@
             android:orientation="vertical"
             android:padding="24dp">
 
-            <TextView
-                android:id="@+id/tvGreeting"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                tools:text="Welcome back, Sarah"
-                android:textSize="32sp"
-                android:textStyle="bold"
-                android:textColor="@color/text_main" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="@string/dashboard_subtitle"
-                android:textSize="16sp"
-                android:textColor="@color/text_sub" />
-
             <!-- Metrics Grid -->
             <GridLayout
                 android:layout_width="match_parent"

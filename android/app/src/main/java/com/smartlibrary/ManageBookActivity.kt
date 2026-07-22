@@ -1,20 +1,41 @@
 package com.smartlibrary
 
+import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
+import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import coil.load
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.textfield.TextInputEditText
 import com.smartlibrary.data.api.SupabaseClient
 import com.smartlibrary.data.entity.Book
 import io.github.jan.supabase.postgrest.postgrest
+import io.github.jan.supabase.storage.storage
 import kotlinx.coroutines.launch
+import java.util.UUID
 
 class ManageBookActivity : AppCompatActivity() {
+
+    private var selectedImageUri: Uri? = null
+    private var uploadedImageUrl: String? = null
+
+    private val imagePicker = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        uri?.let {
+            selectedImageUri = it
+            findViewById<ImageView>(R.id.ivBookCoverPreview).load(it)
+            findViewById<TextView>(R.id.tvUploadPlaceholder).visibility = View.GONE
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_manage_book)
@@ -35,6 +56,11 @@ class ManageBookActivity : AppCompatActivity() {
         val autoCategory = findViewById<AutoCompleteTextView>(R.id.autoCategory)
         val btnSave = findViewById<MaterialButton>(R.id.btnSaveBook)
         val btnAddCategory = findViewById<MaterialButton>(R.id.btnAddCategory)
+        val cardBookCover = findViewById<MaterialCardView>(R.id.cardBookCover)
+
+        cardBookCover.setOnClickListener {
+            imagePicker.launch("image/*")
+        }
 
         btnAddCategory.setOnClickListener {
             showAddCategoryDialog()
@@ -94,7 +120,21 @@ class ManageBookActivity : AppCompatActivity() {
 
             lifecycleScope.launch {
                 try {
-                    val bookData = mapOf(
+                    btnSave.isEnabled = false
+                    
+                    // 1. Upload image if selected
+                    selectedImageUri?.let { uri ->
+                        val bytes = contentResolver.openInputStream(uri)?.readBytes()
+                        if (bytes != null) {
+                            val fileName = "${UUID.randomUUID()}.jpg"
+                            val bucket = SupabaseClient.client.storage.from("book-covers")
+                            bucket.upload(fileName, bytes)
+                            uploadedImageUrl = SupabaseClient.client.storage.from("book-covers").publicUrl(fileName)
+                        }
+                    }
+
+                    // 2. Prepare book data
+                    val bookData = mutableMapOf(
                         "title" to title,
                         "author" to author,
                         "book_code" to isbn,
@@ -104,6 +144,10 @@ class ManageBookActivity : AppCompatActivity() {
                         "available_qty" to 10,
                         "status_id" to "AVAILABLE"
                     )
+                    
+                    uploadedImageUrl?.let {
+                        bookData["cover_url"] = it
+                    }
                     
                     if (bookId == null) {
                         supabase.postgrest.from("books").insert(bookData)
@@ -118,6 +162,7 @@ class ManageBookActivity : AppCompatActivity() {
                     Toast.makeText(this@ManageBookActivity, if (bookId == null) "Book saved successfully" else "Book updated successfully", Toast.LENGTH_SHORT).show()
                     finish()
                 } catch (e: Exception) {
+                    btnSave.isEnabled = true
                     Toast.makeText(this@ManageBookActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
                 }
             }

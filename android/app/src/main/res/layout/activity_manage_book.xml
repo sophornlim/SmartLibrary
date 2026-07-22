@@ -56,20 +56,36 @@
                 android:layout_height="220dp"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="32dp"
+                android:clickable="true"
+                android:focusable="true"
                 app:cardBackgroundColor="#EFEDF0"
                 app:cardCornerRadius="12dp"
                 app:strokeColor="#C5C6CF"
                 app:strokeWidth="1dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:text="@string/upload_cover"
-                    android:textSize="12sp"
-                    android:textColor="#44474E"
-                    app:drawableTopCompat="@drawable/ic_add"
-                    app:drawableTint="#44474E" />
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <ImageView
+                        android:id="@+id/ivBookCoverPreview"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:contentDescription="@string/book_cover_description" />
+
+                    <TextView
+                        android:id="@+id/tvUploadPlaceholder"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="@string/upload_cover"
+                        android:textSize="12sp"
+                        android:textColor="#44474E"
+                        app:drawableTopCompat="@drawable/ic_add"
+                        app:drawableTint="#44474E" />
+
+                </FrameLayout>
 
             </com.google.android.material.card.MaterialCardView>
 

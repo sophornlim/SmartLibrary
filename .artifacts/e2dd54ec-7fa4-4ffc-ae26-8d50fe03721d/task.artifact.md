@@ -1,10 +1,8 @@
-# Task: Resolve 35 Commit Warnings & Cleanup
+# Task: Dynamic Dashboard Metrics
 
-- [ ] Add missing strings to `strings.xml`
-- [ ] Clean up `activity_report.xml` (strings, accessibility, performance)
-- [ ] Clean up `activity_settings.xml` (strings, accessibility)
-- [ ] Clean up `activity_dashboard.xml` (hardcoded strings)
-- [ ] Clean up `ReportActivity.kt` (imports, locale, unused vars)
-- [ ] Clean up `LoginActivity.kt` (imports, unused vars, syntax)
-- [ ] Strengthen Gradle suppressions
-- [ ] Verify build via `:app:assembleDebug`
+- [x] Update `BorrowEntity.kt` to include `status` field
+- [x] Update `BorrowDao.kt` with sync and retrieval methods
+- [x] Implement `refreshBorrows` in `BorrowRepository.kt`
+- [x] Update `DashboardActivity.kt` to observe data and update cards
+- [x] Increment Room database version in `LibraryDatabase.kt` to fix crash
+- [x] Verify build and data display

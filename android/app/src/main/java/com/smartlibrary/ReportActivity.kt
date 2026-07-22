@@ -102,11 +102,6 @@ class ReportActivity : AppCompatActivity() {
                         finish()
                         true
                     }
-                    R.id.nav_settings -> {
-                        startActivity(Intent(this@ReportActivity, SettingsActivity::class.java))
-                        finish()
-                        true
-                    }
                     else -> false
                 }
             }

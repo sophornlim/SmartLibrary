@@ -19,9 +19,15 @@ interface BorrowDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertBorrow(borrow: BorrowEntity): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertBorrows(borrows: List<BorrowEntity>)
+
     @Update
     suspend fun updateBorrow(borrow: BorrowEntity)
 
     @Query("DELETE FROM borrows WHERE localId = :localId")
     suspend fun deleteBorrow(localId: Long)
+
+    @Query("DELETE FROM borrows")
+    suspend fun deleteAllBorrows()
 }

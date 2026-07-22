@@ -1,55 +1,46 @@
-# Implementation Plan - Resolve Commit Warnings & XML Polish
+# Implementation Plan - Fix Book Cover Upload
 
-Clean up all 35 warnings reported during commit to allow for a clean push to GitHub while maintaining app functionality.
+Enable the ability to upload book cover photos from the "Add New Book" screen.
 
 ## User Review Required
 
-> [!NOTE]
-> This plan focuses purely on code cleanup (linting). No changes will be made to your app's core logic or role permissions. The goal is to make the code "GitHub-ready."
+> [!IMPORTANT]
+> I will be adding a new dependency for **Supabase Storage** to your project. This will allow the app to securely upload images to your Supabase cloud storage.
+>
+> You will need to ensure that a bucket named `book-covers` exists in your **Supabase Dashboard** -> **Storage** with public read access.
 
 ## Proposed Changes
 
-### [Resources]
+### [Dependencies & Infrastructure]
 
-#### [MODIFY] [strings.xml](file:///D:/Software%20Engineering/Develop%20Mobile%20Application/SmartLibrary/android/app/src/main/res/values/strings.xml)
-- Add all missing strings for the Reports, Settings, and Dashboard screens to eliminate hardcoded string warnings.
+#### [MODIFY] [app/build.gradle.kts](file:///D:/Software%20Engineering/Develop%20Mobile%20Application/SmartLibrary/android/app/build.gradle.kts)
+- Add `io.github.jan-tennert.supabase:storage-kt` to the dependencies.
 
-### [Layouts]
+#### [MODIFY] [SupabaseClient.kt](file:///D:/Software%20Engineering/Develop%20Mobile%20Application/SmartLibrary/android/app/src/main/java/com/smartlibrary/data/api/SupabaseClient.kt)
+- Install the `Storage` module in the Supabase client initialization.
 
-#### [MODIFY] [activity_report.xml](file:///D:/Software%20Engineering/Develop%20Mobile%20Application/SmartLibrary/android/app/src/main/res/layout/activity_report.xml)
-- Replace hardcoded strings with `@string` resources.
-- Add `android:baselineAligned="false"` to improve layout performance.
-- Add `labelFor` and accessibility labels to input fields.
+### [UI Enhancement]
 
-#### [MODIFY] [activity_settings.xml](file:///D:/Software%20Engineering/Develop%20Mobile%20Application/SmartLibrary/android/app/src/main/res/layout/activity_settings.xml)
-- Replace hardcoded strings with `@string` resources.
-- Add missing `contentDescription` for icons.
+#### [MODIFY] [activity_manage_book.xml](file:///D:/Software%20Engineering/Develop%20Mobile%20Application/SmartLibrary/android/app/src/main/res/layout/activity_manage_book.xml)
+- Add an `ImageView` inside `cardBookCover` to show a preview of the selected image.
+- Keep the "Upload Cover" placeholder text but hide it once an image is selected.
 
-#### [MODIFY] [activity_dashboard.xml](file:///D:/Software%20Engineering/Develop%20Mobile%20Application/SmartLibrary/android/app/src/main/res/layout/activity_dashboard.xml)
-- Replace "View Detailed Reports" with a string resource.
+### [Logic Implementation]
 
-### [Kotlin Code]
-
-#### [MODIFY] [ReportActivity.kt](file:///D:/Software%20Engineering/Develop%20Mobile%20Application/SmartLibrary/android/app/src/main/java/com/smartlibrary/ReportActivity.kt)
-- Remove unused `PrintAttributes` import.
-- Fix `String.format` locale warning.
-- Fix unused `printManager` variable.
-
-#### [MODIFY] [LoginActivity.kt](file:///D:/Software%20Engineering/Develop%20Mobile%20Application/SmartLibrary/android/app/src/main/java/com/smartlibrary/LoginActivity.kt)
-- Remove unused `Columns` import.
-- Fix unused exception parameter `e`.
-- Add clarifying parentheses to role check conditions.
-
-### [Build Configuration]
-
-#### [MODIFY] [build.gradle.kts](file:///D:/Software%20Engineering/Develop%20Mobile%20Application/SmartLibrary/build.gradle.kts) & [app/build.gradle.kts](file:///D:/Software%20Engineering/Develop%20Mobile%20Application/SmartLibrary/android/app/build.gradle.kts)
-- Strengthening suppressions to ensure the commit check skips version-specific warnings.
+#### [MODIFY] [ManageBookActivity.kt](file:///D:/Software%20Engineering/Develop%20Mobile%20Application/SmartLibrary/android/app/src/main/java/com/smartlibrary/ManageBookActivity.kt)
+- Implement an image picker using `ActivityResultLauncher`.
+- Add a click listener to `cardBookCover` to open the image picker.
+- Implement the upload logic to send the selected image to Supabase Storage.
+- Update the book saving logic to include the new image URL.
 
 ## Verification Plan
 
 ### Automated Tests
-- Run `./gradlew :app:assembleDebug` to ensure no syntax errors were introduced during cleanup.
+- Run `./gradlew :app:assembleDebug`.
 
 ### Manual Verification
-- Verify that the Reports and Settings screens still display text correctly (now pulled from `strings.xml`).
-- Verify that the app still functions perfectly on the emulator.
+- Go to the "Add New Book" screen.
+- Click on the "Upload Cover" card.
+- Select an image from the gallery.
+- Verify the image appears in the preview.
+- Save the book and verify it appears with the correct cover in the Catalog.

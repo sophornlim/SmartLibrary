@@ -16,6 +16,7 @@ data class BorrowEntity(
     val userId: String,
     val borrowDate: String,
     val returnDate: String,
+    val status: String = "BORROWED",
     val syncStatus: SyncStatus = SyncStatus.PENDING_INSERT,
     val remoteId: Long? = null, // Filled after sync
 )

@@ -40,6 +40,10 @@ class ProfileActivity : AppCompatActivity() {
             finish()
         }
 
+        findViewById<MaterialButton>(R.id.btnSettings).setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
+        }
+
         findViewById<MaterialButton>(R.id.btnAddUser).setOnClickListener {
             startActivity(
                 Intent(this, RegisterActivity::class.java).apply {
@@ -97,11 +101,6 @@ class ProfileActivity : AppCompatActivity() {
                     }
                     R.id.nav_activity -> {
                         startActivity(Intent(this@ProfileActivity, ActivityActivity::class.java))
-                        finish()
-                        true
-                    }
-                    R.id.nav_settings -> {
-                        startActivity(Intent(this@ProfileActivity, SettingsActivity::class.java))
                         finish()
                         true
                     }

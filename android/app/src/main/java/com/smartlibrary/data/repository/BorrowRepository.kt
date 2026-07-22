@@ -8,11 +8,31 @@ import com.smartlibrary.data.entity.BorrowEntity
 import com.smartlibrary.data.api.SupabaseClient
 import com.smartlibrary.sync.SyncWorker
 import io.github.jan.supabase.postgrest.postgrest
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 class BorrowRepository(private val context: Context, private val borrowDao: BorrowDao) {
     private val supabase by lazy { SupabaseClient.client }
+
+    fun getAllBorrows(): Flow<List<BorrowEntity>> = borrowDao.getAllBorrows()
+
+    suspend fun refreshBorrows() {
+        withContext(Dispatchers.IO) {
+            try {
+                val borrowsFromSupabase = supabase.postgrest.from("borrows")
+                    .select()
+                    .decodeList<BorrowEntity>()
+                
+                if (borrowsFromSupabase.isNotEmpty()) {
+                    borrowDao.deleteAllBorrows()
+                    borrowDao.insertBorrows(borrowsFromSupabase.map { it.copy(syncStatus = SyncStatus.SYNCED) })
+                }
+            } catch (_: Exception) {
+                // Ignore network errors
+            }
+        }
+    }
 
     suspend fun borrowBook(bookId: Long, userId: String, borrowDate: String, returnDate: String) {
         withContext(Dispatchers.IO) {

@@ -114,11 +114,6 @@ class ActivityActivity : AppCompatActivity() {
                         true
                     }
                     R.id.nav_activity -> true
-                    R.id.nav_settings -> {
-                        startActivity(Intent(this@ActivityActivity, SettingsActivity::class.java))
-                        finish()
-                        true
-                    }
                     else -> false
                 }
             }

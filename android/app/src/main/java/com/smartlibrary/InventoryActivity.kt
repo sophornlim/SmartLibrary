@@ -118,11 +118,6 @@ class InventoryActivity : AppCompatActivity() {
                         finish()
                         true
                     }
-                    R.id.nav_settings -> {
-                        startActivity(Intent(this@InventoryActivity, SettingsActivity::class.java))
-                        finish()
-                        true
-                    }
                     else -> false
                 }
             }

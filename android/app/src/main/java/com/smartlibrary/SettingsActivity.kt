@@ -45,7 +45,6 @@ class SettingsActivity : AppCompatActivity() {
                 inflateMenu(R.menu.bottom_nav_user_menu)
             }
 
-            selectedItemId = R.id.nav_settings
             setOnItemSelectedListener { item ->
                 if (item.itemId == selectedItemId) return@setOnItemSelectedListener true
 
@@ -75,7 +74,6 @@ class SettingsActivity : AppCompatActivity() {
                         finish()
                         true
                     }
-                    R.id.nav_settings -> true
                     else -> false
                 }
             }

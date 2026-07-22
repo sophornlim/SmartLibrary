@@ -8,7 +8,16 @@ import androidx.appcompat.app.AppCompatActivity
 import coil.load
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.smartlibrary.data.LibraryDatabase
+import com.smartlibrary.data.repository.BookRepository
+import com.smartlibrary.data.repository.BorrowRepository
 import com.smartlibrary.util.SessionManager
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class DashboardActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,6 +39,49 @@ class DashboardActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_dashboard)
 
+        val database = LibraryDatabase.getDatabase(this)
+        val bookRepository = BookRepository(database.bookDao())
+        val borrowRepository = BorrowRepository(this, database.borrowDao())
+
+        val tvTotalBooks = findViewById<TextView>(R.id.tvTotalBooksCount)
+        val tvAvailable = findViewById<TextView>(R.id.tvAvailableCount)
+        val tvBorrowed = findViewById<TextView>(R.id.tvBorrowedCount)
+        val tvOverdue = findViewById<TextView>(R.id.tvOverdueCount)
+
+        // Sync Data
+        lifecycleScope.launch {
+            bookRepository.refreshBooks()
+            borrowRepository.refreshBorrows()
+        }
+
+        // Observe Books
+        lifecycleScope.launch {
+            bookRepository.getAllBooks().collectLatest { books ->
+                tvTotalBooks.text = books.size.toString()
+                tvAvailable.text = books.sumOf { it.availableQty }.toString()
+            }
+        }
+
+        // Observe Borrows
+        lifecycleScope.launch {
+            borrowRepository.getAllBorrows().collectLatest { borrows ->
+                val activeBorrows = borrows.filter { it.status.equals("BORROWED", ignoreCase = true) }
+                tvBorrowed.text = activeBorrows.size.toString()
+
+                val now = Date()
+                val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                val overdueCount = activeBorrows.count { 
+                    try {
+                        val returnDate = sdf.parse(it.returnDate)
+                        returnDate?.before(now) == true
+                    } catch (e: Exception) {
+                        false
+                    }
+                }
+                tvOverdue.text = overdueCount.toString()
+            }
+        }
+
         val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
         toolbar.setNavigationOnClickListener {
             finish()
@@ -47,8 +99,6 @@ class DashboardActivity : AppCompatActivity() {
             }
         }
 
-        findViewById<TextView>(R.id.tvGreeting).text = getString(R.string.welcome_back, userName)
-
         val profileItem = toolbar.menu.findItem(R.id.action_profile)
         val actionView = profileItem.actionView
         val ivAvatar = actionView?.findViewById<ImageView>(R.id.ivToolbarAvatar)
@@ -64,8 +114,7 @@ class DashboardActivity : AppCompatActivity() {
             startActivity(profileIntent)
         }
 
-        // Add Reports Button Action (assuming it's in the layout now or we just navigate via menu/another button)
-        // I will add a click listener to a new button in the layout shortly
+        // Add Reports Button Action
         findViewById<com.google.android.material.button.MaterialButton>(R.id.btnReports).setOnClickListener {
             startActivity(Intent(this, ReportActivity::class.java))
         }
@@ -103,11 +152,6 @@ class DashboardActivity : AppCompatActivity() {
                     }
                     R.id.nav_activity -> {
                         startActivity(Intent(this@DashboardActivity, ActivityActivity::class.java))
-                        finish()
-                        true
-                    }
-                    R.id.nav_settings -> {
-                        startActivity(Intent(this@DashboardActivity, SettingsActivity::class.java))
                         finish()
                         true
                     }

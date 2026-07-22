@@ -161,11 +161,6 @@ class BookListActivity : AppCompatActivity() {
                         finish()
                         true
                     }
-                    R.id.nav_settings -> {
-                        startActivity(Intent(this@BookListActivity, SettingsActivity::class.java))
-                        finish()
-                        true
-                    }
                     else -> false
                 }
             }

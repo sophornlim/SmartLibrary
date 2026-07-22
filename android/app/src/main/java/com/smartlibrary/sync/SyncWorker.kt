@@ -24,7 +24,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                     "user_id" to borrow.userId,
                     "borrow_date" to borrow.borrowDate,
                     "return_date" to borrow.returnDate,
-                    "status" to "BORROWED",
+                    "status" to borrow.status,
                 )
                 
                 supabase.postgrest.from("borrows").insert(supabaseBorrow)
