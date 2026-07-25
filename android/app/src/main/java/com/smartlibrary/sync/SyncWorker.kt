@@ -29,9 +29,11 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                 
                 supabase.postgrest.from("borrows").insert(supabaseBorrow)
                 
-                db.borrowDao().updateBorrow(borrow.copy(
-                    syncStatus = SyncStatus.SYNCED,
-                ))
+                db.borrowDao().updateBorrow(
+                    borrow.copy(
+                        syncStatus = SyncStatus.SYNCED,
+                    ),
+                )
             } catch (_: Exception) {
                 hasError = true
             }

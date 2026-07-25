@@ -59,10 +59,12 @@ class BorrowRepository(private val context: Context, private val borrowDao: Borr
                 
                 supabase.postgrest.from("borrows").insert(supabaseBorrow)
 
-                borrowDao.updateBorrow(borrowEntity.copy(
-                    localId = id,
-                    syncStatus = SyncStatus.SYNCED,
-                ))
+                borrowDao.updateBorrow(
+                    borrowEntity.copy(
+                        localId = id,
+                        syncStatus = SyncStatus.SYNCED,
+                    ),
+                )
             } catch (_: Exception) {
                 // If failed (offline), SyncWorker will retry later
             }
@@ -81,7 +83,7 @@ class BorrowRepository(private val context: Context, private val borrowDao: Borr
         WorkManager.getInstance(context).enqueueUniqueWork(
             "sync_borrows",
             ExistingWorkPolicy.REPLACE,
-            syncRequest
+            syncRequest,
         )
     }
 }

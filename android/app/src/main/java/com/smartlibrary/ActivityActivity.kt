@@ -70,7 +70,7 @@ class ActivityActivity : AppCompatActivity() {
             }
         }
 
-        // Setup RecyclerView for history (replacing the ScrollView content dynamically or adding to it)
+        // Set up RecyclerView for history (replacing the ScrollView content dynamically or adding to it)
         // For simplicity, I'll find the first LinearLayout in the NestedScrollView and add a RV
         // But since I don't want to change the XML too much, I'll just clear the dummy cards if possible
         // or just append to it. 

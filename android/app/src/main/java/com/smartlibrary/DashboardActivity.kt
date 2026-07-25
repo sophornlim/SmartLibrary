@@ -74,7 +74,7 @@ class DashboardActivity : AppCompatActivity() {
                     try {
                         val returnDate = sdf.parse(it.returnDate)
                         returnDate?.before(now) == true
-                    } catch (e: Exception) {
+                    } catch (_: Exception) {
                         false
                     }
                 }
